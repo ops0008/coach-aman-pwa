@@ -1,0 +1,27 @@
+{
+  "name": "كوتش أمان — تطبيق التمرين",
+  "short_name": "كوتش أمان",
+  "description": "تطبيق تمارين أسبوعي تفاعلي (نظام علوي / سفلي) للتنشيف وحرق الدهون مع الحفاظ على العضل ومؤقت راحة وتتبع الأوزان أوفلاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
