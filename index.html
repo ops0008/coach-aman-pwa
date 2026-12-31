@@ -3,1026 +3,869 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كوتش أمان — تطبيق التمرين</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0b1120">
-  <link rel="apple-touch-icon" href="icon.png">
-  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-0{bottom:0}.bottom-\[74px\]{bottom:74px}.left-0{left:0}.right-0{right:0}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2{height:.5rem}.h-36{height:9rem}.max-h-44{max-height:11rem}.max-h-48{max-height:12rem}.max-h-52{max-height:13rem}.max-h-56{max-height:14rem}.min-h-\[38px\]{min-height:38px}.min-h-\[40px\]{min-height:40px}.min-h-\[42px\]{min-height:42px}.min-h-\[44px\]{min-height:44px}.min-h-\[46px\]{min-height:46px}.min-h-\[48px\]{min-height:48px}.min-h-\[50px\]{min-height:50px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2{width:.5rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[40px\]{min-width:40px}.max-w-lg{max-width:32rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#10b981\]{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-\[\#10b981\]\/50{border-color:rgba(16,185,129,.5)}.border-\[\#10b981\]\/60{border-color:rgba(16,185,129,.6)}.border-\[\#14b8a6\]{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.border-\[\#14b8a6\]\/40{border-color:rgba(20,184,166,.4)}.border-\[\#1f2d47\]{--tw-border-opacity:1;border-color:rgb(31 45 71/var(--tw-border-opacity,1))}.border-\[\#334155\]{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.bg-\[\#0b1120\]{--tw-bg-opacity:1;background-color:rgb(11 17 32/var(--tw-bg-opacity,1))}.bg-\[\#0f172a\]{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-\[\#0f172a\]\/95{background-color:rgba(15,23,42,.95)}.bg-\[\#10b981\]{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-\[\#10b981\]\/10{background-color:rgba(16,185,129,.1)}.bg-\[\#10b981\]\/15{background-color:rgba(16,185,129,.15)}.bg-\[\#111a2e\]{--tw-bg-opacity:1;background-color:rgb(17 26 46/var(--tw-bg-opacity,1))}.bg-\[\#14b8a6\]{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-\[\#14b8a6\]\/10{background-color:rgba(20,184,166,.1)}.bg-\[\#14b8a6\]\/15{background-color:rgba(20,184,166,.15)}.bg-\[\#1e293b\]{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-\[\#fbbf24\]{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-32{padding-bottom:8rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.text-right{text-align:right}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.text-\[\#022c22\]{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-\[\#042f2e\]{--tw-text-opacity:1;color:rgb(4 47 46/var(--tw-text-opacity,1))}.text-\[\#14b8a6\]{--tw-text-opacity:1;color:rgb(20 184 166/var(--tw-text-opacity,1))}.text-\[\#34d399\]{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-\[\#5eead4\]{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-\[\#94a3b8\]{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-\[\#f1f5f9\]{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-\[\#f8fafc\]{--tw-text-opacity:1;color:rgb(248 250 252/var(--tw-text-opacity,1))}.text-\[\#fbbf24\]{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-\[\#fca5a5\]{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-\[\#14b8a6\]\/60:hover{border-color:rgba(20,184,166,.6)}.hover\:text-\[\#e2e8f0\]:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-\[\#f1f5f9\]:hover{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}</style>
+  <title>كوتش أمان — برنامج التمارين الأسبوعي (علوي / سفلي)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B1B3D" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    html, body {
-      background-color: #0b1120;
-      color: #f1f5f9;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --navy: #0B1B3D;
+      --gold: #D4AF37;
+      --charcoal: #4A4F55;
+      --warm-gray: #E8E5DF;
+      --surface: #FFFFFF;
+      --bg: #F6F5F2;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --ok: #1E7E5A;
+      --ok-soft: #F1FAF6;
+      --warn: #B45309;
+      --warn-soft: #FFFBEB;
+      --danger: #9E2A2B;
+      --radius: 14px;
     }
-    details > summary { list-style: none; }
-    details > summary::-webkit-details-marker { display: none; }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-    input[type="number"] { -moz-appearance: textfield; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #162D5E 100%);
+      color: #fff;
+      padding: 24px 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    h1, h2, h3 { font-family: "Cairo", system-ui, sans-serif; margin: 0 0 6px; }
+    h1 { font-size: clamp(20px, 3vw, 28px); }
+    h2 { font-size: 20px; }
+    h3 { font-size: 16px; }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(212,175,55,0.5);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .safety-strip {
+      background: var(--warn-soft);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      border-radius: 10px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    .safety-strip summary {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+    .safety-strip summary::-webkit-details-marker { display: none; }
+    .safety-strip .safety-body {
+      padding: 0 14px 12px;
+      font-size: 13px;
+      color: var(--charcoal);
+      border-top: 1px solid rgba(180, 83, 9, 0.15);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .day-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      font-family: "Cairo", system-ui, sans-serif;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button.active, button.primary { background: var(--navy); color: #fff; }
+    button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    button.danger { border-color: var(--danger); color: var(--danger); }
+
+    .grid-eval {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--warm-gray);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(11,27,61,0.04);
+    }
+    label { display: flex; flex-direction: column; font-size: 13px; font-weight: 700; gap: 5px; }
+    input, textarea, select {
+      font-family: "Tajawal", system-ui, sans-serif;
+      padding: 8px 10px;
+      border: 1px solid #CFCAC0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--navy);
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(212,175,55,0.45);
+      border-color: var(--gold);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--warm-gray);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(11,27,61,0.05);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .phase-box {
+      font-size: 13px;
+      color: var(--charcoal);
+      background: #FAF9F6;
+      border: 1px solid var(--warm-gray);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-width: 240px;
+    }
+
+    .coach-img-wrap {
+      border: 1px solid var(--warm-gray);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #FAF9F6;
+    }
+    .coach-img-wrap img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .coach-img-cap {
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--charcoal);
+      border-top: 1px solid var(--warm-gray);
+    }
+
+    .ex-row {
+      display: grid;
+      grid-template-columns: 32px 1.6fr 0.9fr 1fr 0.9fr;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--warm-gray);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #FCFBF9;
+    }
+    .ex-row.done { border-color: var(--ok); background: var(--ok-soft); }
+    .ex-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
+    .ex-title { font-weight: 700; font-size: 15px; }
+    .ex-sub { color: var(--charcoal); font-size: 12.5px; }
+    .mod-box {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--navy);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .badge-next {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #EEF2F7;
+      color: var(--navy);
+    }
+    .badge-next.ready {
+      background: rgba(30, 126, 90, 0.15);
+      color: var(--ok);
+      border: 1px solid rgba(30, 126, 90, 0.35);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: right;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--warm-gray);
+      vertical-align: middle;
+    }
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-family: "Cairo", sans-serif;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #FAF9F6; }
+    tbody tr.active-row { background: var(--accent-soft); font-weight: 700; }
+    tbody tr.rest-row { color: var(--charcoal); }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-done { background: rgba(30,126,90,0.14); color: var(--ok); }
+    .status-partial { background: rgba(212,175,55,0.22); color: #7C5C08; }
+    .status-pending { background: #ECEAE4; color: var(--charcoal); }
+
+    .progress-wrap {
+      height: 10px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #F3D97C);
+      transition: width 0.25s ease;
+    }
+
+    pre {
+      background: var(--navy);
+      color: #F4F6FA;
+      padding: 14px;
+      border-radius: 10px;
+      overflow: auto;
+      font-size: 12.5px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    @media (max-width: 780px) {
+      .ex-row { grid-template-columns: 28px 1fr; }
+      .ex-row .ex-weight, .ex-row .ex-reps, .ex-row .ex-next-wrap { grid-column: 1 / -1; }
+    }
+    @media print {
+      .toolbar, .actions-bar, #jsonPanel, .safety-strip { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
   </style>
 </head>
-<body class="bg-[#0b1120] text-[#f1f5f9] antialiased min-h-screen pb-32">
+<body>
+  <header>
+    <div class="wrap">
+      <h1>خطة التمارين الأسبوعية — علوي / سفلي (Upper / Lower)</h1>
+      <p style="margin:4px 0 0;opacity:0.92;font-size:14.5px;">إحماء 15–20 د (سير / إليبتيكال) + مقاومة 35–40 د (دمبل وكابل) + كارديو ختامي 10–15 د = <strong>60–75 دقيقة</strong></p>
+      <div class="meta-bar">
+        <span class="chip" id="chipWeight">الوزن الحالي: 79 كجم</span>
+        <span class="chip">الهدف: 80 كجم وبناء الكتلة العضلية</span>
+        <span class="chip">الأحد–الخميس (الثلاثاء استشفاء نشط | الجمعة–السبت راحة)</span>
+        <span class="chip">الراحة بين الجولات: 60–90 ث</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <small id="progressText" style="display:block;margin-top:6px;opacity:0.92;">الإنجاز الأسبوعي: 0%</small>
+    </div>
+  </header>
 
-  <div class="max-w-lg mx-auto px-3 pt-3 space-y-3">
-
-    <!-- Collapsible Safety Strip (short 1-line, expands on tap) -->
-    <details class="bg-[#111a2e] border border-[#1f2d47] rounded-xl overflow-hidden">
-      <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none text-xs">
-        <span class="flex items-center gap-2 font-semibold text-[#fbbf24]">
-          <span class="inline-block w-2 h-2 rounded-full bg-[#fbbf24]"></span>
-          تنبيه السلامة — اضغط للتفاصيل
-        </span>
-        <span class="text-[#94a3b8]">▾</span>
+  <main class="wrap">
+    <!-- Collapsible Safety Reminder -->
+    <details class="safety-strip">
+      <summary>
+        <span>⚠️ تنبيه السلامة — اضغط للتفاصيل</span>
+        <span>▾</span>
       </summary>
-      <div class="px-3.5 pb-3 pt-1 text-xs leading-relaxed text-[#cbd5e1] border-t border-[#1f2d47] space-y-1.5">
-        <p>• أوقف التمرين فوراً وراجع طبيبك عند أي <strong>ألم حاد، دوخة، ضيق تنفس غير طبيعي، أو ألم في الصدر</strong>.</p>
-        <p>• تنفّس بانتظام ولا تحبس النفس أثناء السكوات أو الرفعة الرومانية، واشرب ماءً بانتظام.</p>
+      <div class="safety-body">
+        <p style="margin:8px 0 4px;">• أوقف التمرين فوراً وراجع الطبيب عند أي <strong>ألم حاد، دوخة، ضيق تنفس غير طبيعي، أو ألم في الصدر</strong>.</p>
+        <p style="margin:0;">• حافظ على تنفس مستمر ولا تحبس النفس أثناء السكوات أو الرفعة الميتة الرومانية، واشرب ماءً بانتظام.</p>
       </div>
     </details>
 
-    <!-- Dynamic App Header -->
-    <header class="flex items-center justify-between gap-2 px-1">
-      <div>
-        <h1 id="screenTitle" class="text-lg font-bold text-[#f8fafc]">كوتش أمان</h1>
-        <p id="screenSubtitle" class="text-xs text-[#94a3b8]"></p>
-      </div>
-      <div id="headerBadge" class="px-2.5 py-1 rounded-full bg-[#111a2e] border border-[#1f2d47] text-xs font-semibold text-[#cbd5e1] tabular-nums"></div>
-    </header>
-
-    <!-- Main Screen Container -->
-    <main id="appMain" class="space-y-3"></main>
-
-  </div>
-
-  <!-- Floating Rest Timer (appears when a set is confirmed) -->
-  <div id="restTimerBar" class="hidden fixed left-0 right-0 bottom-[74px] z-40 px-3">
-    <div class="max-w-lg mx-auto bg-[#0f172a] border border-[#14b8a6] rounded-2xl p-3 shadow-2xl flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-xl bg-[#14b8a6]/15 border border-[#14b8a6]/40 flex items-center justify-center shrink-0">
-          <span id="timerCountdown" class="text-base font-bold text-[#14b8a6] tabular-nums">90</span>
-        </div>
-        <div class="min-w-0">
-          <div class="text-xs font-bold text-[#f8fafc] truncate">مؤقت الراحة</div>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <button onclick="setDefaultRest(60)" id="restOpt60" class="text-[11px] px-1.5 py-0.5 rounded bg-[#1e293b] text-[#cbd5e1] cursor-pointer">60ث</button>
-            <button onclick="setDefaultRest(90)" id="restOpt90" class="text-[11px] px-1.5 py-0.5 rounded bg-[#14b8a6] text-[#042f2e] font-bold cursor-pointer">90ث</button>
-          </div>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="addRestTime(15)" class="min-h-[38px] px-2.5 rounded-xl bg-[#1e293b] border border-[#334155] text-xs font-semibold text-[#f1f5f9] cursor-pointer">+15ث</button>
-        <button onclick="toggleTimerPause()" id="timerPauseBtn" class="min-h-[38px] px-2.5 rounded-xl bg-[#1e293b] border border-[#334155] text-xs font-semibold text-[#f1f5f9] cursor-pointer">إيقاف</button>
-        <button onclick="stopTimer()" class="min-h-[38px] px-2.5 rounded-xl bg-[#14b8a6] text-xs font-bold text-[#042f2e] cursor-pointer">تخطي</button>
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="day-tabs" id="dayTabs"></div>
+      <div class="actions-bar">
+        <button class="gold" id="exportJsonBtn">تصدير JSON</button>
+        <button id="importJsonBtn">استيراد JSON</button>
+        <button class="primary" onclick="window.print()">طباعة / PDF</button>
+        <button class="danger" id="resetBtn">إعادة ضبط</button>
       </div>
     </div>
-  </div>
 
-  <!-- Fixed Bottom Navigation Bar (3 Screens) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#0f172a]/95 backdrop-blur border-t border-[#1f2d47]" aria-label="التنقل الرئيسي">
-    <div class="max-w-lg mx-auto grid grid-cols-3 gap-1 p-2">
-      <button onclick="switchScreen('today')" id="nav-today" class="min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold cursor-pointer transition">
-        <span class="text-base leading-none">●</span>
-        <span>اليوم</span>
-      </button>
-      <button onclick="switchScreen('week')" id="nav-week" class="min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold cursor-pointer transition">
-        <span class="text-base leading-none">▦</span>
-        <span>الأسبوع</span>
-      </button>
-      <button onclick="switchScreen('progress')" id="nav-progress" class="min-h-[50px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold cursor-pointer transition">
-        <span class="text-base leading-none">▲</span>
-        <span>التقدم</span>
-      </button>
-    </div>
-  </nav>
+    <!-- Weekly Evaluation -->
+    <section class="grid-eval">
+      <label>الأسبوع
+        <input type="text" id="evalWeek" placeholder="الأسبوع 1 (2026-12-27)" />
+      </label>
+      <label>وزن الجسم (كجم)
+        <input type="number" step="0.1" id="evalWeight" placeholder="79.0" />
+      </label>
+      <label>محيط الخصر (سم)
+        <input type="number" step="0.5" id="evalWaist" placeholder="—" />
+      </label>
+      <label>معدل الجهد RPE (1–10)
+        <input type="number" min="1" max="10" id="evalEffort" placeholder="8" />
+      </label>
+      <label>ملاحظات الأسبوع
+        <input type="text" id="evalNotes" placeholder="النوم، الاستشفاء، الجري..." />
+      </label>
+    </section>
 
-  <!-- Hidden file input for JSON Import -->
-  <input id="importFileInput" type="file" accept="application/json" class="hidden" onchange="handleImportFile(event)" />
+    <!-- Active Day Card -->
+    <section id="dayContainer"></section>
+
+    <!-- Modified Weekly Schedule Table -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>1. الجدول الأسبوعي الشامل (محدّث)</h2>
+          <div class="ex-sub">مجموع زمن الحصة: 15–20 إحماء + 35–40 مقاومة + 10–15 كارديو ختامي = 60–75 دقيقة</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>نوع الحصة</th>
+              <th>الإحماء</th>
+              <th>المقاومة</th>
+              <th>الكارديو الختامي / الجري</th>
+              <th>المدة الكلية</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="weeklyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Progressive Overload Summary Table -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>2. جدول متابعة تطور الأوزان (Progressive Overload)</h2>
+          <div class="ex-sub">القاعدة: عند إتمام الحد الأعلى للتكرارات لكل تمرين (10 أو 12 أو 15) في 3 جولات بأداء سليم ← ارفع الوزن 1–2.5 كجم (2.5–5%) الأسبوع القادم.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>التمرين</th>
+              <th>الهدف</th>
+              <th>الوزن المرجعي</th>
+              <th>وزن اليوم</th>
+              <th>التكرارات (ج1/ج2/ج3)</th>
+              <th>الهدف للأسبوع القادم</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="overloadTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- JSON Export Panel -->
+    <section class="card" id="jsonPanel" style="display:none;">
+      <div class="card-head">
+        <h3>بيانات التتبع المُصدّرة (JSON)</h3>
+        <button id="copyJsonBtn">نسخ JSON</button>
+      </div>
+      <pre id="jsonOutput"></pre>
+    </section>
+  </main>
+
+  <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
 
   <script>
-    // =========================================================================
-    // DATA & PLAN DEFINITION (Upper / Lower — Sunday to Saturday)
-    // =========================================================================
-    const DAY_NAMES_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-    const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+    const STORAGE_KEY = "fitness-2026-12-upper-lower-v2";
 
-    const WARMUP_INFO = {
-      title: "الإحماء اليومي (15–20 دقيقة)",
-      image: "./ul_warmup_1798107757187.jpg",
-      items: [
-        "كارديو تدريجي (12–15 دقيقة): مشي سريع بميلان خفيف أو إليبتيكال بمقاومة متوسطة.",
-        "تهيئة حركية للمفاصل (3–5 دقائق): تدوير الأكتاف والذراعين، دوائر الحوض، ومرجحة الساقين."
-      ]
-    };
-
-    const PLAN_DAYS = [
+    const PROGRAM = [
       {
-        dayIndex: 0,
-        key: "upper_a",
-        type: "workout",
-        shortName: "علوي أ",
-        title: "علوي أ — دفع وصدر وأكتاف",
-        duration: "60–75 دقيقة",
+        id: "sun",
+        shortDay: "الأحد",
+        label: "الأحد — علوي أ",
+        title: "علوي أ (Upper A) — دفع وصدر وأكتاف",
+        totalTime: "60–75 د",
+        warmupShort: "15–20 د سير/إليبتيكال + مفاصل",
+        resistanceShort: "35–40 د دمبل وكابل",
+        finisherShort: "10–15 د دراجة ثابتة متوسطة",
+        warmup: "15–20 د كارديو إحماء (سير أو إليبتيكال) + 3–5 د تهيئة مفاصل",
+        finisher: "10–15 د دراجة ثابتة متوسطة + 5 د إطالات",
         image: "./ul_upper_a_1798107756566.jpg",
-        imageNote: "من اليسار: 1. ضغط صدر · 2. سحب أفقي · 3. رفرفة جانبية · 4. دفع ترايسبس",
-        cardio: "دراجة ثابتة: 10–15 دقيقة بشدة متوسطة (RPE 6)",
+        imageCap: "حركة المدرب (من اليسار): 1. ضغط صدر · 2. سحب كابل أفقي · 3. رفرفة جانبية · 4. دفع ترايسبس",
         exercises: [
-          {
-            id: "ua1",
-            name: "ضغط صدر بالدمبل مستوي",
-            en: "Dumbbell Bench Press",
-            targetSets: 3, maxSets: 4, minReps: 10, maxReps: 12, unit: "تكرار",
-            refWeight: 15, weightStep: 1,
-            cues: "لوحا الكتف للخلف وللأسفل، زاوية المرفق ~45°، نزول متحكم وزفير عند الدفع.",
-            mod: "رفع البنش لزاوية مائلة خفيفة أو تقليل مدى النزول لحماية الكتف."
-          },
-          {
-            id: "ua2",
-            name: "سحب كابل أفقي جالس",
-            en: "Seated Cable Row",
-            targetSets: 3, maxSets: 4, minReps: 12, maxReps: 12, unit: "تكرار",
-            refWeight: 30, weightStep: 2.5,
-            cues: "ظهر مستقيم، سحب المقبض نحو البطن، وعصر لوحي الكتف ثانية واحدة.",
-            mod: "قبضة واسعة لتقليل الحمل عن أسفل الظهر مع تثبيت الجذع."
-          },
-          {
-            id: "ua3",
-            name: "رفرفة جانبية بالدمبل",
-            en: "Dumbbell Lateral Raises",
-            targetSets: 3, maxSets: 3, minReps: 12, maxReps: 15, unit: "تكرار",
-            refWeight: 7, weightStep: 1,
-            cues: "ثني خفيف بالمرفق، رفع حتى مستوى الكتف فقط بدون تأرجح.",
-            mod: "أداء الحركة بيد واحدة مع الاستناد على البنش لثبات أعلى."
-          },
-          {
-            id: "ua4",
-            name: "دفع ترايسبس بالكابل",
-            en: "Cable Tricep Pushdown",
-            targetSets: 3, maxSets: 3, minReps: 12, maxReps: 15, unit: "تكرار",
-            refWeight: 25, weightStep: 2.5,
-            cues: "تثبيت المرفقين بجانب الجذع، مدّ كامل ومتحكم في الأسفل.",
-            mod: "مسطرة مستقيمة بدلاً من الحبل لتحكم أسهل في نهاية الحركة."
-          }
+          { id: "bench", name: "ضغط صدر بالدمبل مستوي", sets: "3–4 × 10–12", ref: 15, targetMax: 12, unit: "تكرار", mod: "زاوية مائلة خفيفة أو تقليل مدى النزول لحماية الكتف" },
+          { id: "row", name: "سحب كابل أفقي جالس", sets: "3–4 × 12", ref: 30, targetMax: 12, unit: "تكرار", mod: "قبضة واسعة لتقليل الحمل عن أسفل الظهر" },
+          { id: "lat", name: "رفرفة جانبية بالدمبل", sets: "3 × 12–15", ref: 7, targetMax: 15, unit: "تكرار", mod: "يد واحدة مع الاستناد على البنش لثبات أعلى" },
+          { id: "tri", name: "دفع ترايسبس بالكابل", sets: "3 × 12–15", ref: 25, targetMax: 15, unit: "تكرار", mod: "مسطرة مستقيمة بدلاً من الحبل لتحكم أسهل" }
         ]
       },
       {
-        dayIndex: 1,
-        key: "lower_a",
-        type: "workout",
-        shortName: "سفلي أ",
-        title: "سفلي أ — أرجل أمامية وجذع",
-        duration: "60–75 دقيقة",
+        id: "mon",
+        shortDay: "الإثنين",
+        label: "الإثنين — سفلي أ",
+        title: "سفلي أ (Lower A) — أرجل أمامية وجذع",
+        totalTime: "60–75 د",
+        warmupShort: "15–20 د إليبتيكال/سير + حوض وكاحل",
+        resistanceShort: "35–40 د دمبل وكابل",
+        finisherShort: "10–15 د إليبتيكال معتدل",
+        warmup: "15–20 د إليبتيكال أو سير + تهيئة حوض وكاحل",
+        finisher: "10–15 د إليبتيكال معتدل + 5 د إطالات",
         image: "./ul_lower_a_1798107779284.jpg",
-        imageNote: "من اليسار: 1. سكوات الكأس · 2. طعن ثابت · 3. سحب بين الساقين · 4. بلانك",
-        cardio: "إليبتيكال: 10–15 دقيقة بمقاومة معتدلة (RPE 6)",
+        imageCap: "حركة المدرب (من اليسار): 1. سكوات الكأس · 2. طعن ثابت · 3. سحب بين الساقين · 4. بلانك",
         exercises: [
-          {
-            id: "la1",
-            name: "سكوات الكأس بالدمبل",
-            en: "Goblet Squat",
-            targetSets: 3, maxSets: 4, minReps: 10, maxReps: 12, unit: "تكرار",
-            refWeight: 12, weightStep: 1,
-            cues: "صدر مرفوع، ركبتان باتجاه الأصابع، وتنفّس مستمر بدون حبس النفس.",
-            mod: "النزول حتى ملامسة بنش خلفي (Box Squat) لضمان الثبات."
-          },
-          {
-            id: "la2",
-            name: "طعن ثابت بالدمبل",
-            en: "Static Dumbbell Lunge",
-            targetSets: 3, maxSets: 3, minReps: 10, maxReps: 10, unit: "لكل رجل",
-            refWeight: 15, weightStep: 1,
-            cues: "ثبات الجذع، نزول عمودي متحكم، ودفع قوي بالقدم الأمامية.",
-            mod: "وزن الجسم فقط مع الاستناد بيد واحدة على العمود للتوازن."
-          },
-          {
-            id: "la3",
-            name: "سحب كابل بين الساقين",
-            en: "Cable Pull-Through",
-            targetSets: 3, maxSets: 3, minReps: 12, maxReps: 15, unit: "تكرار",
-            refWeight: 15, weightStep: 2.5,
-            cues: "دفع الحوض للخلف (Hip Hinge) وعصر الأرداف في الأعلى بدون تقوس.",
-            mod: "تخفيف الوزن والتركيز على دفع الحوض للخلف مع استقامة الظهر."
-          },
-          {
-            id: "la4",
-            name: "بلانك",
-            en: "Plank",
-            targetSets: 3, maxSets: 3, minReps: 30, maxReps: 45, unit: "ثانية",
-            refWeight: 0, weightStep: 0, isBodyweight: true,
-            cues: "خط مستقيم من الرأس للكعب، شد البطن والأرداف، تنفس طبيعي.",
-            mod: "الارتكاز على الركبتين عند الحاجة لحماية أسفل الظهر."
-          }
+          { id: "goblet", name: "سكوات الكأس بالدمبل", sets: "3–4 × 10–12", ref: 12, targetMax: 12, unit: "تكرار", mod: "النزول حتى ملامسة بنش خلفي (Box Squat)" },
+          { id: "lunge", name: "طعن ثابت بالدمبل", sets: "3 × 10 / رجل", ref: 15, targetMax: 10, unit: "لكل رجل", mod: "وزن الجسم أو الاستناد بيد واحدة على العمود" },
+          { id: "pullthrough", name: "سحب كابل بين الساقين", sets: "3 × 12–15", ref: 0, targetMax: 15, unit: "تكرار", mod: "تخفيف الوزن مع التركيز على دفع الحوض للخلف" },
+          { id: "plank", name: "بلانك (ثواني)", sets: "3 × 30–45 ث", ref: 0, targetMax: 45, unit: "ثانية", isBodyweight: true, mod: "الارتكاز على الركبتين عند الإرهاق" }
         ]
       },
       {
-        dayIndex: 2,
-        key: "recovery",
-        type: "recovery",
-        shortName: "استشفاء",
+        id: "tue",
+        shortDay: "الثلاثاء",
+        label: "الثلاثاء — استشفاء",
         title: "استشفاء نشط / جري خارجي خفيف",
-        duration: "25–35 دقيقة",
+        totalTime: "25–40 د",
+        warmupShort: "5 د مشي إحماء",
+        resistanceShort: "—",
+        finisherShort: "20–30 د جري خفيف + 5–10 د إطالات",
+        warmup: "مشي إحماء 5 دقائق",
+        finisher: "إطالات ثابتة كاملة للجسم 5–10 دقائق",
         image: "./ul_recovery_cardio_1798107797711.jpg",
-        imageNote: "من اليسار: 1. مشي سريع أو جري خفيف · 2. إطالات ثابتة للفخذين",
-        items: [
-          "مشي سريع أو جري خارجي خفيف (20–30 دقيقة) بوتيرة مريحة (RPE 5).",
-          "إطالات ثابتة (5 دقائق): الفخذ الأمامي والخلفي والورك (30–45 ثانية لكل جانب)."
+        imageCap: "حركة المدرب (من اليسار): 1. مشي سريع أو جري خارجي خفيف · 2. إطالات ثابتة للفخذين",
+        exercises: [
+          { id: "run_tue", name: "جري خارجي خفيف أو مشي سريع", sets: "20–30 د", ref: 0, targetMax: 0, unit: "دقيقة", isCardio: true, mod: "تناوب مشي/هرولة للحفاظ على نبض منخفض" }
         ]
       },
       {
-        dayIndex: 3,
-        key: "upper_b",
-        type: "workout",
-        shortName: "علوي ب",
-        title: "علوي ب — سحب وظهر وذراعين",
-        duration: "60–75 دقيقة",
+        id: "wed",
+        shortDay: "الأربعاء",
+        label: "الأربعاء — علوي ب",
+        title: "علوي ب (Upper B) — سحب وظهر وذراعين",
+        totalTime: "60–75 د",
+        warmupShort: "15–20 د سير + تهيئة أكتاف",
+        resistanceShort: "35–40 د دمبل وكابل",
+        finisherShort: "10–15 د جري خارجي / مشي سريع",
+        warmup: "15–20 د كارديو إحماء على السير + تهيئة أكتاف",
+        finisher: "15 د جري خارجي خفيف أو مشي سريع + 5 د إطالات",
         image: "./ul_upper_b_1798107799170.jpg",
-        imageNote: "من اليسار: 1. سحب علوي · 2. ضغط أكتاف · 3. سحب وجه · 4. بايسبس بالكابل",
-        cardio: "جري خارجي أو مشي سريع: 15 دقيقة (RPE 6)",
+        imageCap: "حركة المدرب (من اليسار): 1. سحب علوي · 2. ضغط أكتاف · 3. سحب وجه · 4. مرجحة بايسبس",
         exercises: [
-          {
-            id: "ub1",
-            name: "سحب علوي واسع بالكابل",
-            en: "Lat Pulldown",
-            targetSets: 3, maxSets: 4, minReps: 10, maxReps: 12, unit: "تكرار",
-            refWeight: 30, weightStep: 2.5,
-            cues: "سحب بالمرفقين للأسفل، صدر مرفوع، وبدون تأرجح مفرط بالظهر.",
-            mod: "قبضة موازية ضيقة أمام الصدر لراحة مفصل الكتف."
-          },
-          {
-            id: "ub2",
-            name: "ضغط أكتاف بالدمبل جالساً",
-            en: "Seated Shoulder Press",
-            targetSets: 3, maxSets: 4, minReps: 10, maxReps: 12, unit: "تكرار",
-            refWeight: 10, weightStep: 1,
-            cues: "شد البطن ومنع تقوس أسفل الظهر مع دفع متحكم فوق الرأس.",
-            mod: "التناوب بين الذراعين مع إسناد الظهر جيداً على البنش."
-          },
-          {
-            id: "ub3",
-            name: "سحب وجه بالحبل بالكابل",
-            en: "Cable Face Pulls",
-            targetSets: 3, maxSets: 3, minReps: 15, maxReps: 15, unit: "تكرار",
-            refWeight: 12, weightStep: 1,
-            cues: "سحب نحو الجبهة مع تدوير الكتف للخارج وعصر الكتف الخلفي.",
-            mod: "الجلوس على بنش مقابل للكابل لمنع تأرجح الجذع."
-          },
-          {
-            id: "ub4",
-            name: "مرجحة بايسبس بالكابل",
-            en: "Cable Bicep Curl",
-            targetSets: 3, maxSets: 3, minReps: 12, maxReps: 12, unit: "تكرار",
-            refWeight: 15, weightStep: 1,
-            cues: "تثبيت المرفقين بجانب الجذع ونزول بطيء متحكم لثانيتين.",
-            mod: "استخدام الدمبل بالتناوب مع تثبيت المرفقين بجانب الجذع."
-          }
+          { id: "pulldown", name: "سحب علوي واسع بالكابل", sets: "3–4 × 10–12", ref: 30, targetMax: 12, unit: "تكرار", mod: "قبضة موازية ضيقة أمام الصدر لراحة الكتف" },
+          { id: "ohp", name: "ضغط أكتاف بالدمبل جالساً", sets: "3–4 × 10–12", ref: 10, targetMax: 12, unit: "تكرار", mod: "التناوب بين الذراعين مع إسناد الظهر جيداً" },
+          { id: "facepull", name: "سحب وجه بالحبل بالكابل", sets: "3 × 15", ref: 0, targetMax: 15, unit: "تكرار", mod: "الجلوس على بنش مقابل للكابل لمنع التأرجح" },
+          { id: "curl", name: "مرجحة بايسبس بالكابل", sets: "3 × 12", ref: 0, targetMax: 12, unit: "تكرار", mod: "دمبل بالتناوب مع تثبيت المرفقين" }
         ]
       },
       {
-        dayIndex: 4,
-        key: "lower_b",
-        type: "workout",
-        shortName: "سفلي ب",
-        title: "سفلي ب + جذع — أرجل خلفية وتوازن",
-        duration: "60–75 دقيقة",
+        id: "thu",
+        shortDay: "الخميس",
+        label: "الخميس — سفلي ب",
+        title: "سفلي ب + جذع (Lower B) — أرجل خلفية وتوازن",
+        totalTime: "60–75 د",
+        warmupShort: "15–20 د كارديو + مرجحة ساقين",
+        resistanceShort: "35–40 د دمبل وكابل",
+        finisherShort: "10–15 د دراجة أو إليبتيكال خفيف",
+        warmup: "15–20 د كارديو إحماء + مرجحة ساقين",
+        finisher: "10 د دراجة أو إليبتيكال خفيف + 5 د إطالات",
         image: "./ul_lower_b_1798107797224.jpg",
-        imageNote: "من اليسار: 1. رفعة رومانية · 2. صعود البنش · 3. لف الجذع · 4. جسر الحوض",
-        cardio: "دراجة أو إليبتيكال خفيف: 10 دقائق (RPE 5)",
+        imageCap: "حركة المدرب (من اليسار): 1. رفعة ميتة رومانية · 2. صعود البنش · 3. لف الجذع · 4. جسر الحوض",
         exercises: [
-          {
-            id: "lb1",
-            name: "رفعة ميتة رومانية بالدمبل",
-            en: "Dumbbell RDL",
-            targetSets: 3, maxSets: 3, minReps: 10, maxReps: 12, unit: "تكرار",
-            refWeight: 12, weightStep: 1,
-            cues: "دفع الورك للخلف، إبقاء الدمبل قريباً من الساقين، وتنفس مستمر.",
-            mod: "إنزال الوزن لما تحت الركبة بقليل مع ثني خفيف واستقامة الظهر."
-          },
-          {
-            id: "lb2",
-            name: "صعود البنش بالدمبل",
-            en: "Dumbbell Step-Ups",
-            targetSets: 3, maxSets: 3, minReps: 10, maxReps: 10, unit: "لكل رجل",
-            refWeight: 8, weightStep: 1,
-            cues: "دفع بالرجل العلوية فقط والتحكم الكامل في الهبوط بهدوء.",
-            mod: "استخدام منصة منخفضة بدون أوزان إضافية."
-          },
-          {
-            id: "lb3",
-            name: "لف الجذع بالكابل",
-            en: "Cable Woodchoppers",
-            targetSets: 3, maxSets: 3, minReps: 12, maxReps: 12, unit: "لكل جهة",
-            refWeight: 10, weightStep: 1,
-            cues: "التدوير من الجذع والكتفين مع ثبات الحوض والقدمين.",
-            mod: "استبداله بتمرين الذبابة الميتة (Dead Bug) على الأرض."
-          },
-          {
-            id: "lb4",
-            name: "الجسر للحوض",
-            en: "Glute Bridge",
-            targetSets: 3, maxSets: 3, minReps: 15, maxReps: 15, unit: "تكرار",
-            refWeight: 0, weightStep: 0, isBodyweight: true,
-            cues: "دفع بالكعبين وعصر الأرداف في الأعلى بدون تقوس أسفل الظهر.",
-            mod: "الأداء بوزن الجسم مع التثبيت ثانيتين في الأعلى."
-          }
+          { id: "rdl", name: "رفعة ميتة رومانية بالدمبل", sets: "3 × 10–12", ref: 0, targetMax: 12, unit: "تكرار", mod: "تقليل مدى النزول لما تحت الركبة مع استقامة الظهر" },
+          { id: "stepup", name: "صعود البنش بالدمبل", sets: "3 × 10 / رجل", ref: 0, targetMax: 10, unit: "لكل رجل", mod: "منصة منخفضة بدون أوزان أو استناد للتوازن" },
+          { id: "woodchop", name: "لف الجذع بالكابل", sets: "3 × 12 / جهة", ref: 0, targetMax: 12, unit: "لكل جهة", mod: "استبداله بتمرين الذبابة الميتة (Dead Bug)" },
+          { id: "bridge", name: "تمرين الجسر للحوض", sets: "3 × 15", ref: 0, targetMax: 15, unit: "تكرار", isBodyweight: true, mod: "وزن الجسم مع تثبيت ثانيتين في الأعلى" }
         ]
       },
       {
-        dayIndex: 5,
-        key: "rest_fri",
-        type: "rest",
-        shortName: "راحة",
-        title: "راحة تامة — الجمعة",
-        duration: "استشفاء عضلي كامل"
+        id: "fri",
+        shortDay: "الجمعة",
+        label: "الجمعة — راحة",
+        title: "راحة تامة — استشفاء عضلي كامل",
+        totalTime: "—",
+        warmupShort: "—",
+        resistanceShort: "—",
+        finisherShort: "نوم جيد وترطيب",
+        warmup: "—",
+        finisher: "نوم جيد وترطيب",
+        exercises: []
       },
       {
-        dayIndex: 6,
-        key: "rest_sat",
-        type: "rest",
-        shortName: "راحة",
-        title: "راحة تامة — السبت",
-        duration: "استشفاء عضلي وتجهيز للأسبوع الجديد"
+        id: "sat",
+        shortDay: "السبت",
+        label: "السبت — راحة",
+        title: "راحة تامة — تجهيز للأسبوع الجديد",
+        totalTime: "—",
+        warmupShort: "—",
+        resistanceShort: "—",
+        finisherShort: "مشي خفيف اختياري",
+        warmup: "—",
+        finisher: "مشي خفيف اختياري",
+        exercises: []
       }
     ];
 
-    const ALL_EXERCISES = PLAN_DAYS.filter(d => d.type === "workout").flatMap(d => d.exercises.map(ex => ({ ...ex, dayName: DAY_NAMES_AR[d.dayIndex], dayTitle: d.shortName })));
+    let state = loadState();
+    let activeDayId = PROGRAM[0].id;
 
-    // =========================================================================
-    // DATE & WEEK HELPERS (Sunday-based week keys, auto-updating dates)
-    // =========================================================================
-    function pad2(n) { return String(n).padStart(2, "0"); }
-    function toISO(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
-    function fromISO(str) {
-      const [y, m, d] = str.split("-").map(Number);
-      return new Date(y, m - 1, d);
-    }
-    function getSundayKey(dateObj) {
-      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-      d.setDate(d.getDate() - d.getDay());
-      return toISO(d);
-    }
-    function addDays(isoStr, days) {
-      const d = fromISO(isoStr);
-      d.setDate(d.getDate() + days);
-      return d;
-    }
-    function formatShortDate(d) {
-      return `${d.getDate()} ${MONTHS_AR[d.getMonth()]}`;
-    }
-
-    // =========================================================================
-    // STORAGE STATE (separate log per week)
-    // =========================================================================
-    const STORAGE_KEY = "coach_aman_gym_app_v2";
-    const todayDate = new Date();
-    let appData = {
-      weeks: {}, // { "2026-12-27": { exercises: { exId: [{ weight, reps, done }] }, warmup: { dayKey: bool }, cardio: { dayKey: bool }, recovery: { dayKey: bool } } }
-      defaultRest: 90
-    };
-
-    const emptyWeek = () => ({ exercises: {}, warmup: {}, cardio: {}, recovery: {} });
-    const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
-    const num = v => Math.min(9999, Math.max(0, Number(v) || 0));
-
-    // يفحص البيانات المحفوظة أو المستوردة ويقبل الحقول المعروفة فقط
-    function sanitize(data) {
-      if (!isObj(data) || !isObj(data.weeks)) return null;
-      const out = { weeks: {}, defaultRest: data.defaultRest === 60 ? 60 : 90 };
-      for (const [wk, rec] of Object.entries(data.weeks)) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(wk) || !isObj(rec)) continue;
-        const w = emptyWeek();
-        for (const [id, sets] of Object.entries(isObj(rec.exercises) ? rec.exercises : {})) {
-          if (!ALL_EXERCISES.some(e => e.id === id) || !Array.isArray(sets)) continue;
-          const clean = sets.filter(isObj).slice(0, 4).map(x => ({ weight: num(x.weight), reps: num(x.reps), done: x.done === true }));
-          if (clean.length) w.exercises[id] = clean;
-        }
-        for (const p of ["warmup", "cardio", "recovery"])
-          for (const [k, v] of Object.entries(isObj(rec[p]) ? rec[p] : {}))
-            if (PLAN_DAYS.some(d => d.key === k) && v === true) w[p][k] = true;
-        out.weeks[wk] = w;
-      }
-      return out;
-    }
-
-    function load() {
+    function loadState() {
       try {
-        const saved = sanitize(JSON.parse(localStorage.getItem(STORAGE_KEY)));
-        if (!saved) return;
-        // تنظيف مسودات الأسابيع القادمة التي حفظتها النسخة السابقة
-        const now = getSundayKey(todayDate);
-        for (const [wk, rec] of Object.entries(saved.weeks))
-          if (wk > now)
-            for (const [id, sets] of Object.entries(rec.exercises))
-              if (!sets.some(x => x.done)) delete rec.exercises[id];
-        appData = saved;
-      } catch (_) {}
-    }
-    load();
-
-    function persist() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (_) {}
-    }
-
-    // القراءة لا تنشئ أي سجل، والإنشاء عند التعديل فقط
-    function getWeekRecord(weekKey) { return appData.weeks[weekKey] || emptyWeek(); }
-    function editWeek(weekKey) { return appData.weeks[weekKey] || (appData.weeks[weekKey] = emptyWeek()); }
-
-    function getExerciseSets(weekKey, ex) {
-      const stored = getWeekRecord(weekKey).exercises[ex.id];
-      if (stored) return stored;
-      const last = getLastLift(ex.id, weekKey);
-      const weight = last ? last.weight : ex.refWeight;
-      return Array.from({ length: ex.targetSets }, () => ({ weight, reps: ex.minReps, done: false }));
-    }
-    function editSets(ex) {
-      const sets = getExerciseSets(selectedWeekKey, ex);
-      return (editWeek(selectedWeekKey).exercises[ex.id] = sets);
-    }
-
-    function getLastLift(exId, beforeWeekKey) {
-      const keys = Object.keys(appData.weeks).filter(k => k < beforeWeekKey).sort().reverse();
-      for (const k of keys) {
-        const sets = appData.weeks[k]?.exercises?.[exId] || [];
-        const doneSets = sets.filter(s => s.done);
-        if (doneSets.length) {
-          const bestWeight = Math.max(...doneSets.map(s => Number(s.weight) || 0));
-          const bestReps = Math.max(...doneSets.filter(s => (Number(s.weight) || 0) === bestWeight).map(s => Number(s.reps) || 0));
-          return { weekKey: k, weight: bestWeight, reps: bestReps };
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fitness-2026-12-upper-lower-v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            eval: { week: "الأسبوع 1", weight: "79", waist: "", effort: "", notes: "", ...(parsed.eval || {}) },
+            logs: parsed.logs || {}
+          };
         }
+      } catch (_) {}
+      return {
+        eval: { week: "الأسبوع 1", weight: "79", waist: "", effort: "", notes: "" },
+        logs: {}
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      updateProgress();
+      renderWeeklyTable();
+      renderOverloadTable();
+      const wChip = document.getElementById("chipWeight");
+      if (wChip) wChip.textContent = `الوزن الحالي: ${state.eval.weight || "79"} كجم`;
+    }
+
+    function calcNextWeight(ex, weightStr, repsStr) {
+      if (ex.isCardio) return { text: "ثبات وتدرّج مريح", ready: false };
+      if (ex.isBodyweight) {
+        const parts = (repsStr || "").split("/").map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+        if (parts.length >= 3 && parts.every(n => n >= ex.targetMax)) {
+          return { text: `ممتاز! زد +5 ${ex.unit}`, ready: true };
+        }
+        return { text: `هدف: ${ex.targetMax} ${ex.unit}`, ready: false };
       }
-      return null;
-    }
-
-    function isReadyForIncrease(ex, sets) {
-      if (ex.isBodyweight || sets.length < ex.targetSets) return false;
-      return sets.every(s => s.done && Number(s.reps) >= ex.maxReps);
-    }
-
-    // Current view state
-    let currentScreen = "today"; // today | week | progress
-    let selectedWeekKey = getSundayKey(todayDate);
-    let selectedDayIndex = todayDate.getDay();
-    let selectedProgressExId = ALL_EXERCISES[0].id;
-
-    // Rest timer state
-    let timerInterval = null;
-    let timerRemaining = 0;
-    let timerPaused = false;
-    let timerEndAt = 0;
-
-    function startRestTimer(seconds) {
-      clearInterval(timerInterval);
-      timerRemaining = seconds ?? appData.defaultRest ?? 90;
-      timerPaused = false;
-      timerEndAt = Date.now() + timerRemaining * 1000;
-      document.getElementById("restTimerBar").classList.remove("hidden");
-      document.getElementById("timerPauseBtn").textContent = "إيقاف";
-      updateRestOptionHighlight();
-      renderTimer();
-      timerInterval = setInterval(tick, 250);
-    }
-    function tick() {
-      if (timerPaused || !timerInterval) return;
-      timerRemaining = Math.ceil((timerEndAt - Date.now()) / 1000);
-      if (timerRemaining <= 0) {
-        stopTimer();
-        try { if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch (_) {}
-        return;
+      const w = parseFloat(weightStr) || ex.ref || 0;
+      if (!w) return { text: "حدّد الوزن أولاً", ready: false };
+      const parts = (repsStr || "").split("/").map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+      if (parts.length >= 3 && parts.every(n => n >= ex.targetMax)) {
+        const incLow = (w + 1).toFixed(1).replace(/\.0$/, "");
+        const incHigh = (w + 2.5).toFixed(1).replace(/\.0$/, "");
+        return { text: `ارفع إلى ${incLow}–${incHigh} كجم ↑`, ready: true };
       }
-      renderTimer();
+      return { text: `${w} كجم (تثبيت حتى ${ex.targetMax}×3)`, ready: false };
     }
-    document.addEventListener("visibilitychange", tick);
 
-    function renderTimer() {
-      document.getElementById("timerCountdown").textContent = timerRemaining;
+    function renderTabs() {
+      const tabs = document.getElementById("dayTabs");
+      tabs.innerHTML = "";
+      PROGRAM.forEach(day => {
+        const btn = document.createElement("button");
+        btn.textContent = day.label;
+        btn.className = day.id === activeDayId ? "active" : "";
+        btn.onclick = () => {
+          activeDayId = day.id;
+          renderTabs();
+          renderDay();
+          renderWeeklyTable();
+        };
+        tabs.appendChild(btn);
+      });
     }
-    function setDefaultRest(sec) {
-      appData.defaultRest = sec;
-      persist();
-      updateRestOptionHighlight();
-      if (!document.getElementById("restTimerBar").classList.contains("hidden")) {
-        timerRemaining = sec;
-        timerEndAt = Date.now() + sec * 1000;
-        renderTimer();
+
+    function renderDay() {
+      const day = PROGRAM.find(d => d.id === activeDayId);
+      const container = document.getElementById("dayContainer");
+
+      let imgHtml = "";
+      if (day.image) {
+        imgHtml = `
+          <div class="coach-img-wrap">
+            <img src="${day.image}" alt="${day.title}" onerror="this.parentElement.remove()" />
+            <div class="coach-img-cap">${day.imageCap}</div>
+          </div>
+        `;
       }
-    }
-    function updateRestOptionHighlight() {
-      const b60 = document.getElementById("restOpt60");
-      const b90 = document.getElementById("restOpt90");
-      if (appData.defaultRest === 60) {
-        b60.className = "text-[11px] px-1.5 py-0.5 rounded bg-[#14b8a6] text-[#042f2e] font-bold cursor-pointer";
-        b90.className = "text-[11px] px-1.5 py-0.5 rounded bg-[#1e293b] text-[#cbd5e1] cursor-pointer";
+
+      let rowsHtml = "";
+      if (!day.exercises.length) {
+        rowsHtml = `<p style="color:var(--charcoal);margin:8px 0;">يوم راحة واستشفاء كامل لدعم نمو الألياف العضلية والوصول إلى 80 كجم. اهتم بالنوم الجيد (7–9 ساعات) وشرب الماء وتناول بروتين كافٍ.</p>`;
       } else {
-        b90.className = "text-[11px] px-1.5 py-0.5 rounded bg-[#14b8a6] text-[#042f2e] font-bold cursor-pointer";
-        b60.className = "text-[11px] px-1.5 py-0.5 rounded bg-[#1e293b] text-[#cbd5e1] cursor-pointer";
+        rowsHtml = day.exercises.map(ex => {
+          const log = state.logs[ex.id] || { done: false, weight: ex.ref || "", reps: "" };
+          const next = calcNextWeight(ex, log.weight, log.reps);
+          return `
+            <div class="ex-row ${log.done ? "done" : ""}" data-id="${ex.id}">
+              <input type="checkbox" class="ex-done" ${log.done ? "checked" : ""} aria-label="إتمام ${ex.name}" />
+              <div>
+                <div class="ex-title">${ex.name}</div>
+                <div class="ex-sub">${ex.sets} ${ex.ref ? `| مرجع: ${ex.ref} كجم` : (ex.isBodyweight ? "| وزن الجسم" : "")}</div>
+                <div class="mod-box">تعديل مبسط: ${ex.mod}</div>
+              </div>
+              <input type="number" step="0.5" class="ex-weight" placeholder="${ex.isBodyweight ? 'وزن الجسم' : (ex.isCardio ? 'المدة' : 'الوزن (كجم)')}" value="${log.weight}" ${ex.isBodyweight || ex.isCardio ? "disabled style='background:#EFECE6;'" : ""} />
+              <input type="text" class="ex-reps" placeholder="${ex.isCardio ? 'مثال: 25 د' : 'ج1/ج2/ج3'}" value="${log.reps}" />
+              <div class="ex-next-wrap" style="font-size:12px;">
+                <span class="badge-next ${next.ready ? "ready" : ""}">${next.text}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
-    }
-    function addRestTime(sec) { timerRemaining += sec; timerEndAt += sec * 1000; renderTimer(); }
-    function toggleTimerPause() {
-      if (!timerPaused) tick();
-      timerPaused = !timerPaused;
-      if (!timerPaused) timerEndAt = Date.now() + timerRemaining * 1000;
-      document.getElementById("timerPauseBtn").textContent = timerPaused ? "استئناف" : "إيقاف";
-    }
-    function stopTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      document.getElementById("restTimerBar").classList.add("hidden");
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>${day.title}</h2>
+              <div class="ex-sub">المدة الإجمالية: <strong>${day.totalTime}</strong></div>
+            </div>
+            <div class="phase-box">
+              <div><strong>الإحماء:</strong> ${day.warmup}</div>
+              <div><strong>الختام:</strong> ${day.finisher}</div>
+            </div>
+          </div>
+          ${imgHtml}
+          ${rowsHtml}
+        </div>
+      `;
+
+      container.querySelectorAll(".ex-row").forEach(row => {
+        const id = row.dataset.id;
+        const ex = day.exercises.find(e => e.id === id);
+        const cb = row.querySelector(".ex-done");
+        const wInp = row.querySelector(".ex-weight");
+        const rInp = row.querySelector(".ex-reps");
+        const badge = row.querySelector(".badge-next");
+
+        const sync = () => {
+          state.logs[id] = {
+            done: cb.checked,
+            weight: wInp.value,
+            reps: rInp.value
+          };
+          row.classList.toggle("done", cb.checked);
+          const next = calcNextWeight(ex, wInp.value, rInp.value);
+          badge.textContent = next.text;
+          badge.classList.toggle("ready", next.ready);
+          saveState();
+        };
+
+        cb.addEventListener("change", sync);
+        wInp.addEventListener("input", sync);
+        rInp.addEventListener("input", sync);
+      });
     }
 
-    // =========================================================================
-    // DAY / WEEK STATUS HELPERS
-    // =========================================================================
-    function getDayStatus(weekKey, day) {
-      const wRec = getWeekRecord(weekKey);
-      if (day.type === "rest") return { key: "rest", label: "راحة", cls: "text-[#94a3b8] border-[#1f2d47]" };
-      if (day.type === "recovery") {
-        return wRec.recovery[day.key]
-          ? { key: "done", label: "مكتمل", cls: "text-[#34d399] border-[#10b981]/50 bg-[#10b981]/10" }
-          : { key: "recovery", label: "استشفاء", cls: "text-[#5eead4] border-[#14b8a6]/40 bg-[#14b8a6]/10" };
-      }
-      const totalSets = day.exercises.reduce((acc, ex) => acc + (wRec.exercises[ex.id]?.length || ex.targetSets), 0);
-      const doneSets = day.exercises.reduce((acc, ex) => acc + ((wRec.exercises[ex.id] || []).filter(s => s.done).length), 0);
-      const warmupDone = !!wRec.warmup[day.key];
-      const cardioDone = !!wRec.cardio[day.key];
-      if (doneSets >= totalSets && totalSets > 0 && warmupDone && cardioDone) {
-        return { key: "done", label: "مكتمل", cls: "text-[#34d399] border-[#10b981]/50 bg-[#10b981]/10" };
-      }
-      if (doneSets > 0 || warmupDone || cardioDone) {
-        return { key: "active", label: "جاري", cls: "text-[#5eead4] border-[#14b8a6]/40 bg-[#14b8a6]/10" };
-      }
-      return { key: "upcoming", label: "قادم", cls: "text-[#cbd5e1] border-[#1f2d47]" };
+    function renderWeeklyTable() {
+      const tbody = document.getElementById("weeklyTableBody");
+      tbody.innerHTML = PROGRAM.map(day => {
+        const isActive = day.id === activeDayId;
+        let statusHtml = `<span class="status-pill status-pending">راحة</span>`;
+        if (day.exercises.length) {
+          const doneCount = day.exercises.filter(e => state.logs[e.id]?.done).length;
+          if (doneCount === day.exercises.length) statusHtml = `<span class="status-pill status-done">✓ مكتمل (${doneCount}/${day.exercises.length})</span>`;
+          else if (doneCount > 0) statusHtml = `<span class="status-pill status-partial">جاري (${doneCount}/${day.exercises.length})</span>`;
+          else statusHtml = `<span class="status-pill status-pending">لم يبدأ</span>`;
+        }
+        return `
+          <tr class="${isActive ? "active-row" : ""} ${!day.exercises.length ? "rest-row" : ""}" style="cursor:pointer;" onclick="selectDayFromTable('${day.id}')">
+            <td><strong>${day.shortDay}</strong></td>
+            <td>${day.title}</td>
+            <td>${day.warmupShort}</td>
+            <td>${day.resistanceShort}</td>
+            <td>${day.finisherShort}</td>
+            <td style="white-space:nowrap;">${day.totalTime}</td>
+            <td>${statusHtml}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    function getNextWorkoutAfter(dayIndex) {
-      for (let i = 1; i <= 7; i++) {
-        const candidate = PLAN_DAYS[(dayIndex + i) % 7];
-        if (candidate.type === "workout") return candidate;
-      }
-      return PLAN_DAYS[0];
+    function selectDayFromTable(dayId) {
+      activeDayId = dayId;
+      renderTabs();
+      renderDay();
+      renderWeeklyTable();
+      document.getElementById("dayContainer").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    // =========================================================================
-    // ACTIONS
-    // =========================================================================
-    function switchScreen(screen) {
-      currentScreen = screen;
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderOverloadTable() {
+      const tbody = document.getElementById("overloadTableBody");
+      const rows = [];
+      PROGRAM.forEach(day => {
+        day.exercises.filter(e => !e.isCardio).forEach(ex => {
+          const log = state.logs[ex.id] || { done: false, weight: ex.ref || "", reps: "" };
+          const next = calcNextWeight(ex, log.weight, log.reps);
+          rows.push(`
+            <tr>
+              <td><strong>${day.shortDay}</strong></td>
+              <td>${ex.name}</td>
+              <td style="white-space:nowrap;">${ex.sets}</td>
+              <td style="white-space:nowrap;">${ex.isBodyweight ? "وزن الجسم" : (ex.ref ? ex.ref + " كجم" : "—")}</td>
+              <td style="white-space:nowrap;">${ex.isBodyweight ? "وزن الجسم" : (log.weight ? log.weight + " كجم" : "—")}</td>
+              <td style="white-space:nowrap;">${log.reps || "—"}</td>
+              <td><span class="badge-next ${next.ready ? "ready" : ""}">${next.text}</span></td>
+              <td><span class="status-pill ${log.done ? "status-done" : "status-pending"}">${log.done ? "✓ تم" : "قادم"}</span></td>
+            </tr>
+          `);
+        });
+      });
+      tbody.innerHTML = rows.join("");
     }
 
-    function openDay(dayIdx) {
-      selectedDayIndex = dayIdx;
-      currentScreen = "today";
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function updateProgress() {
+      const allEx = PROGRAM.flatMap(d => d.exercises);
+      if (!allEx.length) return;
+      const doneCount = allEx.filter(e => state.logs[e.id]?.done).length;
+      const pct = Math.round((doneCount / allEx.length) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `الإنجاز الأسبوعي: ${pct}% (${doneCount} / ${allEx.length} تمارين)`;
     }
 
-    function shiftWeek(delta) {
-      const next = addDays(selectedWeekKey, delta * 7);
-      selectedWeekKey = toISO(next);
-      render();
+    function bindEval() {
+      const map = [
+        ["week", "evalWeek"],
+        ["weight", "evalWeight"],
+        ["waist", "evalWaist"],
+        ["effort", "evalEffort"],
+        ["notes", "evalNotes"]
+      ];
+      map.forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        el.value = state.eval[key] || "";
+        el.addEventListener("input", () => {
+          state.eval[key] = el.value;
+          saveState();
+        });
+      });
+      document.getElementById("chipWeight").textContent = `الوزن الحالي: ${state.eval.weight || "79"} كجم`;
     }
 
-    function adjustSet(exId, setIdx, field, delta) {
-      const ex = ALL_EXERCISES.find(e => e.id === exId);
-      const sets = editSets(ex);
-      const current = Number(sets[setIdx][field]) || 0;
-      const next = Math.max(0, Math.round((current + delta) * 10) / 10);
-      sets[setIdx][field] = next;
-      persist();
-      render();
-    }
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const panel = document.getElementById("jsonPanel");
+      const out = document.getElementById("jsonOutput");
+      const payload = {
+        program: "Upper/Lower 4-Day + Running (79 -> 80 kg)",
+        exportedAt: new Date().toISOString(),
+        evaluation: state.eval,
+        logs: state.logs
+      };
+      out.textContent = JSON.stringify(payload, null, 2);
+      panel.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth" });
+    });
 
-    function setDirectValue(exId, setIdx, field, val) {
-      const ex = ALL_EXERCISES.find(e => e.id === exId);
-      const sets = editSets(ex);
-      sets[setIdx][field] = Math.max(0, Number(val) || 0);
-      persist();
-      render();
-    }
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      const txt = document.getElementById("jsonOutput").textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const btn = document.getElementById("copyJsonBtn");
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => (btn.textContent = "نسخ JSON"), 1500);
+      });
+    });
 
-    function toggleSetDone(exId, setIdx) {
-      const ex = ALL_EXERCISES.find(e => e.id === exId);
-      const sets = editSets(ex);
-      const newState = !sets[setIdx].done;
-      sets[setIdx].done = newState;
-      persist();
-      if (newState) startRestTimer(appData.defaultRest);
-      render();
-    }
-
-    function addExtraSet(exId) {
-      const ex = ALL_EXERCISES.find(e => e.id === exId);
-      const sets = editSets(ex);
-      if (sets.length >= ex.maxSets) return;
-      const prev = sets[sets.length - 1];
-      sets.push({ weight: prev.weight, reps: prev.reps, done: false });
-      persist();
-      render();
-    }
-
-    function removeExtraSet(exId) {
-      const ex = ALL_EXERCISES.find(e => e.id === exId);
-      const sets = editSets(ex);
-      if (sets.length <= ex.targetSets) return;
-      sets.pop();
-      persist();
-      render();
-    }
-
-    function togglePhase(phase, dayKey) {
-      const wRec = editWeek(selectedWeekKey);
-      wRec[phase][dayKey] = !wRec[phase][dayKey];
-      persist();
-      render();
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `coach-aman-backup-${toISO(new Date())}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function triggerImport() {
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
       document.getElementById("importFileInput").click();
-    }
+    });
 
-    function handleImportFile(event) {
-      const file = event.target.files?.[0];
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          const clean = sanitize(parsed);
-          if (clean) {
-            appData = { ...clean, weeks: { ...appData.weeks, ...clean.weeks } };
-            persist();
-            render();
-            alert("تم استيراد النسخة الاحتياطية بنجاح!");
+          if (parsed && parsed.logs) {
+            state = {
+              eval: { ...state.eval, ...(parsed.evaluation || parsed.eval || {}) },
+              logs: parsed.logs
+            };
+            saveState();
+            bindEval();
+            renderDay();
+            alert("تم استيراد البيانات بنجاح!");
           } else {
-            alert("صيغة الملف غير صالحة.");
+            alert("صيغة ملف JSON غير صالحة.");
           }
         } catch (_) {
-          alert("تعذّر قراءة ملف النسخة الاحتياطية.");
+          alert("تعذّر قراءة ملف JSON.");
         }
       };
       reader.readAsText(file);
-      event.target.value = "";
-    }
+      e.target.value = "";
+    });
 
-    // =========================================================================
-    // RENDERERS
-    // =========================================================================
-    function renderNav() {
-      ["today", "week", "progress"].forEach(id => {
-        const btn = document.getElementById(`nav-${id}`);
-        if (id === currentScreen) {
-          btn.className = "min-h-[50px] rounded-xl bg-[#14b8a6]/15 text-[#14b8a6] flex flex-col items-center justify-center gap-0.5 text-xs font-bold cursor-pointer transition";
-        } else {
-          btn.className = "min-h-[50px] rounded-xl text-[#94a3b8] hover:text-[#e2e8f0] flex flex-col items-center justify-center gap-0.5 text-xs font-semibold cursor-pointer transition";
-        }
-      });
-    }
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem("fitness-2026-12-upper-lower-v1");
+      state = loadState();
+      bindEval();
+      renderDay();
+      updateProgress();
+      renderWeeklyTable();
+      renderOverloadTable();
+    });
 
-    function renderToday() {
-      const day = PLAN_DAYS[selectedDayIndex];
-      const dayDate = addDays(selectedWeekKey, day.dayIndex);
-      const wRec = getWeekRecord(selectedWeekKey);
+    renderTabs();
+    bindEval();
+    renderDay();
+    updateProgress();
+    renderWeeklyTable();
+    renderOverloadTable();
 
-      document.getElementById("screenTitle").textContent = `${DAY_NAMES_AR[day.dayIndex]} · ${day.shortName}`;
-      document.getElementById("screenSubtitle").textContent = `${formatShortDate(dayDate)} · ${day.duration}`;
-
-      const status = getDayStatus(selectedWeekKey, day);
-      document.getElementById("headerBadge").textContent = status.label;
-
-      const main = document.getElementById("appMain");
-
-      // REST DAY: show rest notice + preview of upcoming workout
-      if (day.type === "rest") {
-        const nextW = getNextWorkoutAfter(day.dayIndex);
-        main.innerHTML = `
-          <div class="bg-[#111a2e] border border-[#1f2d47] rounded-2xl p-5 text-center space-y-2">
-            <div class="text-xs font-semibold text-[#94a3b8]">استشفاء عضلي كامل</div>
-            <h2 class="text-xl font-bold text-[#f8fafc]">اليوم يوم راحة</h2>
-            <p class="text-sm text-[#cbd5e1]">اهتم بالنوم الجيد (7–9 ساعات)، شرب الماء، ووجبات غنية بالبروتين لدعم الاستشفاء وحرق الدهون.</p>
-          </div>
-          <div class="bg-[#111a2e] border border-[#1f2d47] rounded-2xl overflow-hidden">
-            <img onerror="this.remove()" src="${nextW.image}" alt="${nextW.title}" class="w-full max-h-48 object-cover bg-[#0f172a] block" />
-            <div class="p-4 space-y-3">
-              <div>
-                <div class="text-xs text-[#14b8a6] font-bold">التمرين القادم</div>
-                <h3 class="text-base font-bold text-[#f8fafc] mt-0.5">${DAY_NAMES_AR[nextW.dayIndex]}: ${nextW.title}</h3>
-                <p class="text-xs text-[#94a3b8] mt-0.5">${nextW.duration} · ${nextW.exercises.length} تمارين أساسية</p>
-              </div>
-              <button onclick="openDay(${nextW.dayIndex})" class="w-full min-h-[46px] rounded-xl bg-[#14b8a6] text-[#042f2e] font-bold text-sm cursor-pointer">معاينة التمرين القادم</button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // RECOVERY DAY (Tuesday)
-      if (day.type === "recovery") {
-        const done = !!wRec.recovery[day.key];
-        main.innerHTML = `
-          <div class="bg-[#111a2e] border ${done ? 'border-[#10b981]' : 'border-[#1f2d47]'} rounded-2xl overflow-hidden">
-            <img onerror="this.remove()" src="${day.image}" alt="${day.title}" class="w-full max-h-56 object-cover bg-[#0f172a] block" />
-            <div class="px-3.5 py-2 text-[11px] text-[#94a3b8] border-b border-[#1f2d47]">${day.imageNote}</div>
-            <div class="p-4 space-y-3">
-              <h2 class="text-base font-bold text-[#f8fafc]">${day.title}</h2>
-              <ul class="space-y-2 text-sm text-[#cbd5e1] list-disc list-inside">
-                ${day.items.map(item => `<li>${item}</li>`).join("")}
-              </ul>
-              <button onclick="togglePhase('recovery', '${day.key}')" class="w-full min-h-[48px] rounded-xl text-sm font-bold cursor-pointer transition ${done ? 'bg-[#10b981] text-[#022c22]' : 'bg-[#14b8a6] text-[#042f2e]'}">
-                ${done ? "✓ تم إكمال استشفاء الثلاثاء" : "تأكيد إكمال الاستشفاء"}
-              </button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // WORKOUT DAY: Warm-up -> Exercise Cards -> Cardio Finisher
-      const warmupDone = !!wRec.warmup[day.key];
-      const cardioDone = !!wRec.cardio[day.key];
-
-      const warmupHtml = `
-        <details class="bg-[#111a2e] border ${warmupDone ? 'border-[#10b981]/60' : 'border-[#1f2d47]'} rounded-2xl overflow-hidden" ${warmupDone ? '' : 'open'}>
-          <summary class="p-3.5 flex items-center justify-between gap-2 cursor-pointer select-none">
-            <div>
-              <div class="text-xs font-bold ${warmupDone ? 'text-[#34d399]' : 'text-[#14b8a6]'}">${warmupDone ? '✓ ' : ''}1. ${WARMUP_INFO.title}</div>
-              <div class="text-xs text-[#94a3b8] mt-0.5">اضغط لإظهار أو إخفاء تفاصيل الإحماء وصورته</div>
-            </div>
-            <span class="text-[#94a3b8] text-sm">▾</span>
-          </summary>
-          <div class="border-t border-[#1f2d47]">
-            <img onerror="this.remove()" src="${WARMUP_INFO.image}" alt="الإحماء اليومي" class="w-full max-h-44 object-cover bg-[#0f172a] block" />
-            <div class="p-3.5 space-y-2.5">
-              <ul class="space-y-1 text-xs text-[#cbd5e1] list-disc list-inside">
-                ${WARMUP_INFO.items.map(i => `<li>${i}</li>`).join("")}
-              </ul>
-              <button onclick="togglePhase('warmup', '${day.key}')" class="w-full min-h-[44px] rounded-xl text-xs font-bold cursor-pointer ${warmupDone ? 'bg-[#10b981] text-[#022c22]' : 'bg-[#14b8a6] text-[#042f2e]'}">
-                ${warmupDone ? "✓ تم إنهاء الإحماء" : "تأكيد إنهاء الإحماء"}
-              </button>
-            </div>
-          </div>
-        </details>
-      `;
-
-      const coachBannerHtml = `
-        <div class="bg-[#111a2e] border border-[#1f2d47] rounded-2xl overflow-hidden">
-          <img onerror="this.remove()" src="${day.image}" alt="${day.title}" class="w-full max-h-52 object-cover bg-[#0f172a] block" />
-          <div class="px-3.5 py-2 text-[11px] text-[#94a3b8] border-t border-[#1f2d47]">${day.imageNote}</div>
-        </div>
-      `;
-
-      const exerciseCardsHtml = day.exercises.map((ex, idx) => {
-        const sets = getExerciseSets(selectedWeekKey, ex);
-        const last = getLastLift(ex.id, selectedWeekKey);
-        const readyUp = isReadyForIncrease(ex, sets);
-        const allDone = sets.every(s => s.done);
-        const lastText = ex.isBodyweight
-          ? (last ? `آخر مرة: ${last.reps} ${ex.unit}` : "أول تسجيل")
-          : (last ? `آخر مرة: ${last.weight} كجم × ${last.reps}` : "لم يُسجّل بعد");
-
-        return `
-          <article class="bg-[#111a2e] border ${allDone ? 'border-[#10b981]' : 'border-[#1f2d47]'} rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <h3 class="text-base font-bold ${allDone ? 'text-[#34d399]' : 'text-[#f8fafc]'}">${idx + 1}. ${ex.name}</h3>
-                <p class="text-[11px] text-[#94a3b8]">${ex.en}</p>
-              </div>
-              <span class="px-2 py-1 rounded-lg bg-[#0b1120] border border-[#1f2d47] text-[11px] font-semibold text-[#cbd5e1] shrink-0 tabular-nums" dir="ltr">${ex.targetSets}${ex.maxSets > ex.targetSets ? '–' + ex.maxSets : ''} × ${ex.minReps === ex.maxReps ? ex.minReps : ex.minReps + '–' + ex.maxReps}</span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-lg bg-[#0b1120] text-[#cbd5e1]">المرجعي: <strong class="text-[#f8fafc] tabular-nums">${ex.isBodyweight ? 'وزن الجسم' : ex.refWeight + ' كجم'}</strong></span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#0b1120] text-[#94a3b8] tabular-nums">${lastText}</span>
-            </div>
-
-            ${readyUp ? `
-              <div class="px-3 py-2 rounded-xl bg-[#10b981]/15 border border-[#10b981]/50 text-xs font-bold text-[#34d399]">
-                جاهز للزيادة! أكملت أعلى التكرارات في كل الجولات — جرّب +1 إلى +2.5 كجم الأسبوع القادم.
-              </div>
-            ` : ''}
-
-            <!-- Sets rows -->
-            <div class="space-y-2">
-              ${sets.map((s, sIdx) => `
-                <div class="rounded-xl p-2 border ${s.done ? 'bg-[#10b981]/10 border-[#10b981]/60' : 'bg-[#0b1120] border-[#1f2d47]'} flex flex-col gap-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold ${s.done ? 'text-[#34d399]' : 'text-[#94a3b8]'}">جولة ${sIdx + 1}</span>
-                    <button onclick="toggleSetDone('${ex.id}', ${sIdx})" class="min-h-[38px] px-3.5 rounded-lg text-xs font-bold cursor-pointer transition ${s.done ? 'bg-[#10b981] text-[#022c22]' : 'bg-[#14b8a6] text-[#042f2e]'}">
-                      ${s.done ? '✓ مؤكدة' : 'تأكيد'}
-                    </button>
-                  </div>
-                  <div class="grid ${ex.isBodyweight ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
-                    ${ex.isBodyweight ? '' : `
-                      <div class="space-y-1">
-                        <div class="text-[11px] text-[#94a3b8]">الوزن (كجم)</div>
-                        <div class="flex items-center gap-1">
-                          <button onclick="adjustSet('${ex.id}', ${sIdx}, 'weight', -${ex.weightStep})" class="min-w-[40px] min-h-[42px] rounded-lg bg-[#1e293b] text-lg font-bold text-[#f1f5f9] cursor-pointer">−</button>
-                          <input type="number" step="0.5" value="${s.weight}" onchange="setDirectValue('${ex.id}', ${sIdx}, 'weight', this.value)" class="w-full min-w-0 min-h-[42px] text-center rounded-lg bg-[#111a2e] border border-[#334155] text-sm font-bold text-[#f8fafc] tabular-nums" />
-                          <button onclick="adjustSet('${ex.id}', ${sIdx}, 'weight', ${ex.weightStep})" class="min-w-[40px] min-h-[42px] rounded-lg bg-[#1e293b] text-lg font-bold text-[#f1f5f9] cursor-pointer">+</button>
-                        </div>
-                      </div>
-                    `}
-                    <div class="space-y-1">
-                      <div class="text-[11px] text-[#94a3b8]">${ex.unit}</div>
-                      <div class="flex items-center gap-1">
-                        <button onclick="adjustSet('${ex.id}', ${sIdx}, 'reps', -1)" class="min-w-[40px] min-h-[42px] rounded-lg bg-[#1e293b] text-lg font-bold text-[#f1f5f9] cursor-pointer">−</button>
-                        <input type="number" value="${s.reps}" onchange="setDirectValue('${ex.id}', ${sIdx}, 'reps', this.value)" class="w-full min-w-0 min-h-[42px] text-center rounded-lg bg-[#111a2e] border border-[#334155] text-sm font-bold text-[#f8fafc] tabular-nums" />
-                        <button onclick="adjustSet('${ex.id}', ${sIdx}, 'reps', 1)" class="min-w-[40px] min-h-[42px] rounded-lg bg-[#1e293b] text-lg font-bold text-[#f1f5f9] cursor-pointer">+</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              `).join("")}
-
-              ${sets.length > ex.targetSets ? `
-                <button onclick="removeExtraSet('${ex.id}')" class="w-full min-h-[38px] rounded-xl border border-[#334155] text-xs font-semibold text-[#fca5a5] cursor-pointer">− حذف الجولة الإضافية</button>
-              ` : ''}
-              ${sets.length < ex.maxSets ? `
-                <button onclick="addExtraSet('${ex.id}')" class="w-full min-h-[38px] rounded-xl border border-dashed border-[#334155] text-xs font-semibold text-[#94a3b8] hover:text-[#f1f5f9] cursor-pointer">+ إضافة جولة رابعة</button>
-              ` : ''}
-            </div>
-
-            <!-- Collapsible Form & Modification -->
-            <div class="space-y-1.5 pt-1">
-              <details class="bg-[#0b1120] border border-[#1f2d47] rounded-xl">
-                <summary class="px-3 py-2 text-xs font-semibold text-[#cbd5e1] flex justify-between items-center cursor-pointer select-none">
-                  <span>طريقة الأداء</span><span class="text-[#94a3b8]">▾</span>
-                </summary>
-                <p class="px-3 pb-2.5 text-xs text-[#94a3b8] leading-relaxed border-t border-[#1f2d47] pt-2">${ex.cues}</p>
-              </details>
-              <details class="bg-[#0b1120] border border-[#1f2d47] rounded-xl">
-                <summary class="px-3 py-2 text-xs font-semibold text-[#cbd5e1] flex justify-between items-center cursor-pointer select-none">
-                  <span>التعديل المبسط</span><span class="text-[#94a3b8]">▾</span>
-                </summary>
-                <p class="px-3 pb-2.5 text-xs text-[#94a3b8] leading-relaxed border-t border-[#1f2d47] pt-2">${ex.mod}</p>
-              </details>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      const cardioHtml = `
-        <section class="bg-[#111a2e] border ${cardioDone ? 'border-[#10b981]' : 'border-[#1f2d47]'} rounded-2xl p-4 space-y-3">
-          <div>
-            <div class="text-xs font-bold ${cardioDone ? 'text-[#34d399]' : 'text-[#14b8a6]'}">3. الكارديو الختامي</div>
-            <p class="text-sm font-semibold text-[#f8fafc] mt-0.5">${day.cardio}</p>
-          </div>
-          <button onclick="togglePhase('cardio', '${day.key}')" class="w-full min-h-[46px] rounded-xl text-sm font-bold cursor-pointer ${cardioDone ? 'bg-[#10b981] text-[#022c22]' : 'bg-[#14b8a6] text-[#042f2e]'}">
-            ${cardioDone ? "✓ تم إنهاء الكارديو الختامي" : "تأكيد إنهاء الكارديو"}
-          </button>
-        </section>
-      `;
-
-      main.innerHTML = warmupHtml + coachBannerHtml + exerciseCardsHtml + cardioHtml;
-    }
-
-    function renderWeek() {
-      const start = fromISO(selectedWeekKey);
-      const end = addDays(selectedWeekKey, 6);
-
-      document.getElementById("screenTitle").textContent = "جدول الأسبوع";
-      document.getElementById("screenSubtitle").textContent = `${formatShortDate(start)} — ${formatShortDate(end)}`;
-      const doneDays = PLAN_DAYS.filter(d => getDayStatus(selectedWeekKey, d).key === "done").length;
-      document.getElementById("headerBadge").textContent = `${doneDays} مكتمل`;
-
-      const main = document.getElementById("appMain");
-      main.innerHTML = `
-        <div class="flex items-center justify-between gap-2 bg-[#111a2e] border border-[#1f2d47] rounded-xl p-2">
-          <button onclick="shiftWeek(-1)" class="min-h-[40px] px-3 rounded-lg bg-[#1e293b] text-xs font-bold text-[#f1f5f9] cursor-pointer">→ الأسبوع السابق</button>
-          <span class="text-xs font-bold text-[#cbd5e1] tabular-nums">${selectedWeekKey}</span>
-          <button onclick="shiftWeek(1)" class="min-h-[40px] px-3 rounded-lg bg-[#1e293b] text-xs font-bold text-[#f1f5f9] cursor-pointer">الأسبوع التالي ←</button>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5">
-          ${PLAN_DAYS.map(day => {
-            const dDate = addDays(selectedWeekKey, day.dayIndex);
-            const st = getDayStatus(selectedWeekKey, day);
-            const isSelected = day.dayIndex === selectedDayIndex;
-            return `
-              <button onclick="openDay(${day.dayIndex})" class="w-full text-right bg-[#111a2e] border ${isSelected ? 'border-[#14b8a6]' : 'border-[#1f2d47]'} rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer transition hover:border-[#14b8a6]/60">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm font-bold text-[#f8fafc]">${DAY_NAMES_AR[day.dayIndex]}</span>
-                    <span class="text-xs text-[#94a3b8]">${formatShortDate(dDate)}</span>
-                  </div>
-                  <div class="text-xs text-[#cbd5e1] truncate mt-0.5">${day.title}</div>
-                  <div class="text-[11px] text-[#94a3b8] mt-0.5">${day.duration}</div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full border text-xs font-bold shrink-0 ${st.cls}">${st.label}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-      `;
-    }
-
-    function renderProgress() {
-      document.getElementById("screenTitle").textContent = "التقدم والأوزان";
-      document.getElementById("screenSubtitle").textContent = "سجل منفصل لكل أسبوع + نسخة احتياطية";
-      const weekCount = Object.keys(appData.weeks).length;
-      document.getElementById("headerBadge").textContent = `${weekCount} أسابيع`;
-
-      const ex = ALL_EXERCISES.find(e => e.id === selectedProgressExId) || ALL_EXERCISES[0];
-      const history = Object.keys(appData.weeks).sort().map(wk => {
-        const sets = (appData.weeks[wk]?.exercises?.[ex.id] || []).filter(s => s.done);
-        if (!sets.length) return null;
-        const maxVal = ex.isBodyweight
-          ? Math.max(...sets.map(s => Number(s.reps) || 0))
-          : Math.max(...sets.map(s => Number(s.weight) || 0));
-        return { wk, maxVal, setsCount: sets.length, repsList: sets.map(s => s.reps).join(" / ") };
-      }).filter(Boolean);
-
-      // Build simple inline SVG bar/line chart
-      let chartHtml = `<div class="text-xs text-[#94a3b8] text-center py-6">لا توجد جولات مؤكدة لهذا التمرين بعد. أكمل تمرينك في شاشة "اليوم" ليظهر الرسم تلقائياً.</div>`;
-      if (history.length > 0) {
-        const maxY = Math.max(...history.map(h => h.maxVal), 1);
-        const w = 320, h = 130, pad = 22;
-        const stepX = history.length > 1 ? (w - pad * 2) / (history.length - 1) : 0;
-        const pts = history.map((pt, i) => {
-          const x = history.length === 1 ? w / 2 : pad + i * stepX;
-          const y = h - pad - ((pt.maxVal / maxY) * (h - pad * 2));
-          return { x, y, ...pt };
-        });
-        const polyline = pts.map(p => `${p.x},${p.y}`).join(" ");
-        chartHtml = `
-          <svg viewBox="0 0 ${w} ${h}" class="w-full h-36 overflow-visible">
-            <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#334155" stroke-width="1" />
-            ${pts.length > 1 ? `<polyline fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linejoin="round" points="${polyline}" />` : ''}
-            ${pts.map(p => `
-              <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#10b981" stroke="#0b1120" stroke-width="1.5" />
-              <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="bold">${p.maxVal}</text>
-              <text x="${p.x}" y="${h - 4}" text-anchor="middle" fill="#94a3b8" font-size="10">${p.wk.slice(5)}</text>
-            `).join("")}
-          </svg>
-        `;
-      }
-
-      const main = document.getElementById("appMain");
-      main.innerHTML = `
-        <!-- Backup Card -->
-        <section class="bg-[#111a2e] border border-[#1f2d47] rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-[#f8fafc]">نسخة احتياطية للبيانات</h2>
-            <span class="text-[11px] text-[#94a3b8]">JSON</span>
-          </div>
-          <p class="text-xs text-[#94a3b8]">احفظ نسخة احتياطية من سجلاتك دورياً لأن المعاينة قد لا تحتفظ بالبيانات دائماً.</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="exportBackup()" class="min-h-[44px] rounded-xl bg-[#14b8a6] text-[#042f2e] text-xs font-bold cursor-pointer">تصدير نسخة</button>
-            <button onclick="triggerImport()" class="min-h-[44px] rounded-xl bg-[#1e293b] border border-[#334155] text-[#f1f5f9] text-xs font-bold cursor-pointer">استيراد نسخة</button>
-          </div>
-        </section>
-
-        <!-- Exercise Selector -->
-        <section class="bg-[#111a2e] border border-[#1f2d47] rounded-2xl p-4 space-y-3">
-          <label class="block text-xs font-bold text-[#94a3b8]" for="progressSelect">اختر التمرين لعرض تطوره</label>
-          <select id="progressSelect" onchange="selectedProgressExId=this.value; render();" class="w-full min-h-[44px] px-3 rounded-xl bg-[#0b1120] border border-[#334155] text-sm font-semibold text-[#f8fafc]">
-            ${ALL_EXERCISES.map(item => `<option value="${item.id}" ${item.id === ex.id ? 'selected' : ''}>${item.dayTitle} — ${item.name}</option>`).join("")}
-          </select>
-
-          <div class="bg-[#0b1120] border border-[#1f2d47] rounded-xl p-3">
-            <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-bold text-[#f8fafc]">${ex.name}</span>
-              <span class="text-[#94a3b8]">${ex.isBodyweight ? 'أعلى مدة/تكرار' : 'أعلى وزن (كجم)'}</span>
-            </div>
-            ${chartHtml}
-          </div>
-
-          ${history.length > 0 ? `
-            <div class="space-y-2">
-              ${history.slice().reverse().map(row => `
-                <div class="flex items-center justify-between bg-[#0b1120] border border-[#1f2d47] rounded-xl px-3 py-2 text-xs">
-                  <span class="text-[#cbd5e1] tabular-nums">أسبوع ${row.wk}</span>
-                  <span class="text-[#94a3b8] tabular-nums">${row.repsList}</span>
-                  <span class="font-bold text-[#34d399] tabular-nums">${row.maxVal} ${ex.isBodyweight ? ex.unit : 'كجم'}</span>
-                </div>
-              `).join("")}
-            </div>
-          ` : ''}
-        </section>
-      `;
-    }
-
-    function render() {
-      renderNav();
-      if (currentScreen === "today") renderToday();
-      else if (currentScreen === "week") renderWeek();
-      else renderProgress();
-    }
-
-    render();
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
