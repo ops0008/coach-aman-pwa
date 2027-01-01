@@ -29,6 +29,24 @@
       --radius: 14px;
     }
 
+    /* Dark Theme */
+    [data-theme="dark"] {
+      --navy: #0B1B3D;
+      --navy-2: #132850;
+      --gold: #D4AF37;
+      --charcoal: #94A3B8;
+      --warm-gray: #1E2D4A;
+      --surface: #111C33;
+      --bg: #0B1120;
+      --accent-soft: rgba(212, 175, 55, 0.16);
+      --ok: #34D399;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --bad: #F87171;
+      --bad-soft: rgba(239, 68, 68, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -36,7 +54,142 @@
       color: var(--navy);
       font-family: "Tajawal", system-ui, -apple-system, sans-serif;
       line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
     }
+
+    [data-theme="dark"] body { color: #F1F5F9; }
+    [data-theme="dark"] button {
+      background: #16233D;
+      color: #F1F5F9;
+      border-color: #2A3C60;
+    }
+    [data-theme="dark"] button.active,
+    [data-theme="dark"] button.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0B1B3D;
+    }
+    [data-theme="dark"] button.gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0B1B3D;
+    }
+    [data-theme="dark"] button.danger {
+      background: transparent;
+      border-color: #F87171;
+      color: #F87171;
+    }
+    [data-theme="dark"] input,
+    [data-theme="dark"] select,
+    [data-theme="dark"] textarea {
+      background: #0D1629;
+      color: #F1F5F9;
+      border-color: #2A3C60;
+    }
+    [data-theme="dark"] input:disabled {
+      background: #0A1120 !important;
+      color: #64748B;
+    }
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .grid-eval {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    }
+    [data-theme="dark"] .phase-box,
+    [data-theme="dark"] .viewer-side,
+    [data-theme="dark"] .ex-row {
+      background: #0E182D;
+    }
+    [data-theme="dark"] .ex-row.done {
+      background: var(--ok-soft);
+      border-color: #10B981;
+    }
+    [data-theme="dark"] .mod-box {
+      color: #FDE68A;
+      background: rgba(212, 175, 55, 0.14);
+    }
+    [data-theme="dark"] .scrubber-bar {
+      background: #0E182D;
+      border-top-color: #1E2D4A;
+    }
+    [data-theme="dark"] .pill-btn {
+      background: #0D1629;
+      color: #E2E8F0;
+      border-color: #2A3C60;
+    }
+    [data-theme="dark"] .pill-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0B1B3D;
+    }
+    [data-theme="dark"] .pill-btn.muscle.active {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #fff;
+    }
+    [data-theme="dark"] .pill-btn.good.active {
+      background: #10B981;
+      border-color: #10B981;
+      color: #022C22;
+    }
+    [data-theme="dark"] .pill-btn.mistake.active {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #fff;
+    }
+    [data-theme="dark"] .badge-next {
+      background: #1A2845;
+      color: #E2E8F0;
+    }
+    [data-theme="dark"] .badge-next.ready {
+      background: rgba(16,185,129,0.18);
+      color: #34D399;
+      border-color: rgba(16,185,129,0.45);
+    }
+    [data-theme="dark"] tbody tr:nth-child(even) {
+      background: rgba(255,255,255,0.03);
+    }
+    [data-theme="dark"] tbody tr.active-row {
+      background: rgba(212,175,55,0.14);
+    }
+    [data-theme="dark"] .status-pending {
+      background: #1A2845;
+      color: #CBD5E1;
+    }
+    [data-theme="dark"] .status-partial {
+      background: rgba(212,175,55,0.2);
+      color: #FCD34D;
+    }
+    [data-theme="dark"] footer a {
+      color: var(--gold);
+    }
+    [data-theme="dark"] .safety-strip .safety-body {
+      color: #E2E8F0;
+    }
+    [data-theme="dark"] .hdr-controls button {
+      background: transparent;
+      border: none;
+    }
+    .hdr-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      border: 1px solid rgba(212,175,55,0.55) !important;
+      background: rgba(255,255,255,0.12) !important;
+      color: #fff !important;
+      width: 30px;
+      height: 28px;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { transform: none !important; background: rgba(212,175,55,0.25) !important; }
 
     header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
@@ -604,9 +757,12 @@
           <h1 id="hdrTitle"></h1>
           <p id="hdrSub" class="hdr-sub-compact"></p>
         </div>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button id="langArBtn" onclick="setLang('ar')">ع</button>
-          <button id="langEnBtn" onclick="setLang('en')">EN</button>
+        <div class="hdr-controls">
+          <button type="button" id="themeToggleBtn" class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Dark / Light">☀️</button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button id="langArBtn" onclick="setLang('ar')">ع</button>
+            <button id="langEnBtn" onclick="setLang('en')">EN</button>
+          </div>
         </div>
       </div>
 
@@ -1103,6 +1259,7 @@
 
     let state = loadState();
     let lang = state.lang || "ar";
+    let theme = state.theme || "dark";
     let calWeekStart = getSundayOf(new Date());
     let activeDayId = PROGRAM[new Date().getDay()].id;
     let catalog = [];
@@ -1121,14 +1278,32 @@
           const p = JSON.parse(raw);
           return {
             lang: p.lang || "ar",
+            theme: p.theme || "dark",
             goalWeight: p.goalWeight ?? "80",
             eval: { week: "Week 1", weight: "79", waist: "", effort: "", notes: "", ...(p.eval || {}) },
             logs: p.logs || {}
           };
         }
       } catch (_) {}
-      return { lang: "ar", goalWeight: "80", eval: { week: "Week 1", weight: "79", waist: "", effort: "", notes: "" }, logs: {} };
+      return { lang: "ar", theme: "dark", goalWeight: "80", eval: { week: "Week 1", weight: "79", waist: "", effort: "", notes: "" }, logs: {} };
     }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = theme === "dark" ? "☀️" : "🌙";
+        btn.title = theme === "dark" ? (lang === "ar" ? "الوضع الفاتح" : "Light mode") : (lang === "ar" ? "الوضع الداكن" : "Dark mode");
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#0B1B3D");
+    }
+
+    window.toggleTheme = () => {
+      theme = theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    };
 
     function updateGoalStrip() {
       const cur = parseFloat(state.eval.weight);
@@ -1156,6 +1331,7 @@
 
     function saveState() {
       state.lang = lang;
+      state.theme = theme;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       updateProgress();
       updateGoalStrip();
@@ -1774,6 +1950,7 @@
     // Boot
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    applyTheme();
     applyStaticText();
     bindEval();
     updateGoalStrip();
