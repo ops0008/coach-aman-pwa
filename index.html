@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كوتش أمان — برنامج التمارين الأسبوعي (علوي / سفلي)</title>
+  <title>كوتش أمان — تمارين 3D (علوي / سفلي) | Coach Aman 3D</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0B1B3D" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -13,6 +13,7 @@
   <style>
     :root {
       --navy: #0B1B3D;
+      --navy-2: #162D5E;
       --gold: #D4AF37;
       --charcoal: #4A4F55;
       --warm-gray: #E8E5DF;
@@ -21,9 +22,10 @@
       --accent-soft: rgba(212, 175, 55, 0.14);
       --ok: #1E7E5A;
       --ok-soft: #F1FAF6;
+      --bad: #C81E1E;
+      --bad-soft: #FEF2F2;
       --warn: #B45309;
       --warn-soft: #FFFBEB;
-      --danger: #9E2A2B;
       --radius: 14px;
     }
 
@@ -37,16 +39,46 @@
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, #162D5E 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
-      padding: 24px 16px;
+      padding: 22px 16px 20px;
       border-bottom: 4px solid var(--gold);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 14px; }
     h1, h2, h3 { font-family: "Cairo", system-ui, sans-serif; margin: 0 0 6px; }
-    h1 { font-size: clamp(20px, 3vw, 28px); }
-    h2 { font-size: 20px; }
-    h3 { font-size: 16px; }
+    h1 { font-size: clamp(19px, 3vw, 27px); }
+    h2 { font-size: 19px; }
+    h3 { font-size: 15.5px; }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(212,175,55,0.6);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
 
     .meta-bar {
       display: flex;
@@ -56,214 +88,11 @@
     }
     .chip {
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(212,175,55,0.5);
-      padding: 5px 12px;
+      border: 1px solid rgba(212,175,55,0.45);
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
-
-    .safety-strip {
-      background: var(--warn-soft);
-      border: 1px solid rgba(180, 83, 9, 0.35);
-      border-radius: 10px;
-      margin-top: 16px;
-      overflow: hidden;
-    }
-    .safety-strip summary {
-      padding: 10px 14px;
-      cursor: pointer;
-      font-family: "Cairo", sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--warn);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      list-style: none;
-    }
-    .safety-strip summary::-webkit-details-marker { display: none; }
-    .safety-strip .safety-body {
-      padding: 0 14px 12px;
-      font-size: 13px;
-      color: var(--charcoal);
-      border-top: 1px solid rgba(180, 83, 9, 0.15);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 18px 0;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .day-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
-    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    button {
-      font-family: "Cairo", system-ui, sans-serif;
-      border: 1px solid var(--navy);
-      background: var(--surface);
-      color: var(--navy);
-      padding: 8px 13px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      transition: 0.2s ease;
-    }
-    button:hover { transform: translateY(-1px); }
-    button.active, button.primary { background: var(--navy); color: #fff; }
-    button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-    button.danger { border-color: var(--danger); color: var(--danger); }
-
-    .grid-eval {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--warm-gray);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(11,27,61,0.04);
-    }
-    label { display: flex; flex-direction: column; font-size: 13px; font-weight: 700; gap: 5px; }
-    input, textarea, select {
-      font-family: "Tajawal", system-ui, sans-serif;
-      padding: 8px 10px;
-      border: 1px solid #CFCAC0;
-      border-radius: 8px;
-      font-size: 14px;
-      color: var(--navy);
-      background: #fff;
-    }
-    input:focus, select:focus {
-      outline: 2px solid rgba(212,175,55,0.45);
-      border-color: var(--gold);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--warm-gray);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 16px rgba(11,27,61,0.05);
-    }
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 2px solid var(--accent-soft);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .phase-box {
-      font-size: 13px;
-      color: var(--charcoal);
-      background: #FAF9F6;
-      border: 1px solid var(--warm-gray);
-      border-radius: 10px;
-      padding: 10px 12px;
-      min-width: 240px;
-    }
-
-    .coach-img-wrap {
-      border: 1px solid var(--warm-gray);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      background: #FAF9F6;
-    }
-    .coach-img-wrap img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      display: block;
-    }
-    .coach-img-cap {
-      padding: 6px 12px;
-      font-size: 12px;
-      color: var(--charcoal);
-      border-top: 1px solid var(--warm-gray);
-    }
-
-    .ex-row {
-      display: grid;
-      grid-template-columns: 32px 1.6fr 0.9fr 1fr 0.9fr;
-      gap: 10px;
-      align-items: center;
-      padding: 12px;
-      border: 1px solid var(--warm-gray);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      background: #FCFBF9;
-    }
-    .ex-row.done { border-color: var(--ok); background: var(--ok-soft); }
-    .ex-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
-    .ex-title { font-weight: 700; font-size: 15px; }
-    .ex-sub { color: var(--charcoal); font-size: 12.5px; }
-    .mod-box {
-      margin-top: 5px;
-      font-size: 12px;
-      color: var(--navy);
-      background: var(--accent-soft);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .badge-next {
-      display: inline-block;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #EEF2F7;
-      color: var(--navy);
-    }
-    .badge-next.ready {
-      background: rgba(30, 126, 90, 0.15);
-      color: var(--ok);
-      border: 1px solid rgba(30, 126, 90, 0.35);
-    }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      text-align: right;
-    }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--warm-gray);
-      vertical-align: middle;
-    }
-    thead th {
-      background: var(--navy);
-      color: #fff;
-      font-family: "Cairo", sans-serif;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    tbody tr:nth-child(even) { background: #FAF9F6; }
-    tbody tr.active-row { background: var(--accent-soft); font-weight: 700; }
-    tbody tr.rest-row { color: var(--charcoal); }
-    .status-pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .status-done { background: rgba(30,126,90,0.14); color: var(--ok); }
-    .status-partial { background: rgba(212,175,55,0.22); color: #7C5C08; }
-    .status-pending { background: #ECEAE4; color: var(--charcoal); }
 
     .progress-wrap {
       height: 10px;
@@ -279,111 +108,448 @@
       transition: width 0.25s ease;
     }
 
+    .safety-strip {
+      background: var(--warn-soft);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      border-radius: 10px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+    .safety-strip summary {
+      padding: 9px 13px;
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+    .safety-strip summary::-webkit-details-marker { display: none; }
+    .safety-strip .safety-body {
+      padding: 6px 13px 11px;
+      font-size: 13px;
+      color: var(--charcoal);
+      border-top: 1px solid rgba(180, 83, 9, 0.15);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .day-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .actions-bar { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    button {
+      font-family: "Cairo", system-ui, sans-serif;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
+      transition: 0.18s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button.active, button.primary { background: var(--navy); color: #fff; }
+    button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    button.ok-btn { background: var(--ok); border-color: var(--ok); color: #fff; }
+    button.bad-btn { background: var(--bad); border-color: var(--bad); color: #fff; }
+    button.danger { border-color: #9E2A2B; color: #9E2A2B; }
+    button.btn-3d {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d4ed8 100%);
+      border-color: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 11px;
+      white-space: nowrap;
+    }
+
+    /* 3D Viewer Panel */
+    .viewer-card {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 28px rgba(11,27,61,0.12);
+    }
+    .viewer-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .viewer-head h2 { margin: 0; font-size: 17px; color: #fff; }
+    .viewer-head .sub { font-size: 12px; opacity: 0.85; }
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 0;
+    }
+    .canvas-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #203253 0%, #0B1426 75%);
+      min-height: 390px;
+      height: 430px;
+    }
+    #playerCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #playerCanvas:active { cursor: grabbing; }
+    .canvas-overlay {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(11,20,38,0.72);
+      color: #fff;
+      border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      pointer-events: none;
+    }
+    .canvas-loading {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11,20,38,0.65);
+      color: #fff;
+      font-family: "Cairo", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 5;
+    }
+    .viewer-side {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FCFBF9;
+      border-inline-start: 1px solid var(--warm-gray);
+    }
+    .ctrl-group-title {
+      font-family: "Cairo", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 5px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      border: 1px solid #CFCAC0;
+      background: #fff;
+      color: var(--navy);
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .pill-btn.muscle.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+    .pill-btn.mistake.active {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+    .pill-btn.good.active {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .scrubber-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #F1EFEA;
+      border-top: 1px solid var(--warm-gray);
+    }
+    .scrubber-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--navy);
+      padding: 0;
+    }
+    .form-hint {
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--ok-soft);
+      border: 1px solid rgba(30,126,90,0.3);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .form-hint.wrong {
+      background: var(--bad-soft);
+      border-color: rgba(200,30,30,0.3);
+      color: var(--bad);
+    }
+
+    .grid-eval {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+      background: var(--surface);
+      border: 1px solid var(--warm-gray);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    label { display: flex; flex-direction: column; font-size: 12.5px; font-weight: 700; gap: 5px; }
+    input, select {
+      font-family: "Tajawal", system-ui, sans-serif;
+      padding: 7px 10px;
+      border: 1px solid #CFCAC0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--navy);
+      background: #fff;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--warm-gray);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(11,27,61,0.05);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .phase-box {
+      font-size: 12.5px;
+      color: var(--charcoal);
+      background: #FAF9F6;
+      border: 1px solid var(--warm-gray);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 230px;
+    }
+    .ex-row {
+      display: grid;
+      grid-template-columns: 28px 1.6fr auto 0.8fr 0.9fr 0.9fr;
+      gap: 9px;
+      align-items: center;
+      padding: 11px;
+      border: 1px solid var(--warm-gray);
+      border-radius: 10px;
+      margin-bottom: 9px;
+      background: #FCFBF9;
+    }
+    .ex-row.done { border-color: var(--ok); background: var(--ok-soft); }
+    .ex-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--ok); cursor: pointer; }
+    .ex-title { font-weight: 700; font-size: 15px; }
+    .ex-sub { color: var(--charcoal); font-size: 12px; }
+    .mod-box {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--navy);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .badge-next {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #EEF2F7;
+      color: var(--navy);
+    }
+    .badge-next.ready {
+      background: rgba(30, 126, 90, 0.15);
+      color: var(--ok);
+      border: 1px solid rgba(30, 126, 90, 0.35);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: start; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--warm-gray); vertical-align: middle; }
+    thead th { background: var(--navy); color: #fff; font-family: "Cairo", sans-serif; font-weight: 700; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #FAF9F6; }
+    tbody tr.active-row { background: var(--accent-soft); font-weight: 700; }
+    .status-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .status-done { background: rgba(30,126,90,0.14); color: var(--ok); }
+    .status-partial { background: rgba(212,175,55,0.22); color: #7C5C08; }
+    .status-pending { background: #ECEAE4; color: var(--charcoal); }
+
     pre {
       background: var(--navy);
       color: #F4F6FA;
-      padding: 14px;
+      padding: 13px;
       border-radius: 10px;
       overflow: auto;
-      font-size: 12.5px;
+      font-size: 12px;
       direction: ltr;
       text-align: left;
     }
 
-    @media (max-width: 780px) {
-      .ex-row { grid-template-columns: 28px 1fr; }
-      .ex-row .ex-weight, .ex-row .ex-reps, .ex-row .ex-next-wrap { grid-column: 1 / -1; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--charcoal);
+      padding: 18px 14px 32px;
+      border-top: 1px solid var(--warm-gray);
+      margin-top: 12px;
+    }
+    footer a { color: var(--navy); font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .viewer-grid { grid-template-columns: 1fr; }
+      .viewer-side { border-inline-start: none; border-top: 1px solid var(--warm-gray); }
+      .canvas-stage { min-height: 320px; height: 340px; }
+    }
+    @media (max-width: 820px) {
+      .ex-row { grid-template-columns: 26px 1fr; }
+      .ex-row .btn-3d, .ex-row .ex-weight, .ex-row .ex-reps, .ex-row .ex-next-wrap { grid-column: 1 / -1; }
     }
     @media print {
-      .toolbar, .actions-bar, #jsonPanel, .safety-strip { display: none !important; }
+      .toolbar, .actions-bar, #jsonPanel, .safety-strip, .viewer-card { display: none !important; }
       body { background: #fff; }
-      .card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <h1>خطة التمارين الأسبوعية — علوي / سفلي (Upper / Lower)</h1>
-      <p style="margin:4px 0 0;opacity:0.92;font-size:14.5px;">إحماء 15–20 د (سير / إليبتيكال) + مقاومة 35–40 د (دمبل وكابل) + كارديو ختامي 10–15 د = <strong>60–75 دقيقة</strong></p>
-      <div class="meta-bar">
-        <span class="chip" id="chipWeight">الوزن الحالي: 79 كجم</span>
-        <span class="chip">الهدف: 80 كجم وبناء الكتلة العضلية</span>
-        <span class="chip">الأحد–الخميس (الثلاثاء استشفاء نشط | الجمعة–السبت راحة)</span>
-        <span class="chip">الراحة بين الجولات: 60–90 ث</span>
+      <div class="header-top">
+        <div>
+          <h1 id="hdrTitle"></h1>
+          <p id="hdrSub" style="margin:3px 0 0;opacity:0.92;font-size:14px;"></p>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="langArBtn" onclick="setLang('ar')">العربية</button>
+          <button id="langEnBtn" onclick="setLang('en')">English</button>
+        </div>
       </div>
+      <div class="meta-bar" id="metaBar"></div>
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <small id="progressText" style="display:block;margin-top:6px;opacity:0.92;">الإنجاز الأسبوعي: 0%</small>
+      <small id="progressText" style="display:block;margin-top:6px;opacity:0.92;"></small>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Collapsible Safety Reminder -->
+    <!-- Collapsible Safety Strip -->
     <details class="safety-strip">
       <summary>
-        <span>⚠️ تنبيه السلامة — اضغط للتفاصيل</span>
+        <span id="safetySum"></span>
         <span>▾</span>
       </summary>
-      <div class="safety-body">
-        <p style="margin:8px 0 4px;">• أوقف التمرين فوراً وراجع الطبيب عند أي <strong>ألم حاد، دوخة، ضيق تنفس غير طبيعي، أو ألم في الصدر</strong>.</p>
-        <p style="margin:0;">• حافظ على تنفس مستمر ولا تحبس النفس أثناء السكوات أو الرفعة الميتة الرومانية، واشرب ماءً بانتظام.</p>
-      </div>
+      <div class="safety-body" id="safetyBody"></div>
     </details>
 
     <!-- Toolbar -->
     <div class="toolbar">
       <div class="day-tabs" id="dayTabs"></div>
       <div class="actions-bar">
-        <button class="gold" id="exportJsonBtn">تصدير JSON</button>
-        <button id="importJsonBtn">استيراد JSON</button>
-        <button class="primary" onclick="window.print()">طباعة / PDF</button>
-        <button class="danger" id="resetBtn">إعادة ضبط</button>
+        <button class="gold" id="exportJsonBtn"></button>
+        <button id="importJsonBtn"></button>
+        <button class="primary" id="printBtn" onclick="window.print()"></button>
+        <button class="danger" id="resetBtn"></button>
       </div>
     </div>
 
-    <!-- Weekly Evaluation -->
-    <section class="grid-eval">
-      <label>الأسبوع
-        <input type="text" id="evalWeek" placeholder="الأسبوع 1 (2026-12-27)" />
-      </label>
-      <label>وزن الجسم (كجم)
-        <input type="number" step="0.1" id="evalWeight" placeholder="79.0" />
-      </label>
-      <label>محيط الخصر (سم)
-        <input type="number" step="0.5" id="evalWaist" placeholder="—" />
-      </label>
-      <label>معدل الجهد RPE (1–10)
-        <input type="number" min="1" max="10" id="evalEffort" placeholder="8" />
-      </label>
-      <label>ملاحظات الأسبوع
-        <input type="text" id="evalNotes" placeholder="النوم، الاستشفاء، الجري..." />
-      </label>
+    <!-- Live Interactive 3D Exercise Studio (TalktoFit 3D + Three.js) -->
+    <section class="viewer-card" id="viewer3dSection">
+      <div class="viewer-head">
+        <div>
+          <h2 id="v3dTitle"></h2>
+          <div class="sub" id="v3dSub"></div>
+        </div>
+        <div class="pill-row">
+          <select id="v3dExerciseSelect" style="font-size:12.5px;padding:5px 10px;border-radius:8px;max-width:260px;"></select>
+          <button id="sexMaleBtn" class="gold" style="padding:5px 11px;"></button>
+          <button id="sexFemaleBtn" style="padding:5px 11px;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);"></button>
+        </div>
+      </div>
+
+      <div class="viewer-grid">
+        <div class="canvas-stage">
+          <canvas id="playerCanvas"></canvas>
+          <div class="canvas-overlay" id="canvasHint"></div>
+          <div class="canvas-loading" id="canvasLoading"></div>
+        </div>
+        <aside class="viewer-side">
+          <div>
+            <div class="ctrl-group-title" id="lblSpeed"></div>
+            <div class="pill-row" id="speedRow"></div>
+          </div>
+          <div>
+            <div class="ctrl-group-title" id="lblMuscles"></div>
+            <div class="pill-row" id="musclesRow"></div>
+          </div>
+          <div>
+            <div class="ctrl-group-title" id="lblMistakes"></div>
+            <div class="pill-row" id="mistakesRow"></div>
+          </div>
+          <div id="formHintBox" class="form-hint"></div>
+        </aside>
+      </div>
+
+      <div class="scrubber-bar">
+        <button id="playPauseBtn" class="primary" style="min-width:86px;"></button>
+        <input type="range" id="frameSlider" min="0" max="100" value="0" />
+        <span id="frameLabel" style="font-size:12px;font-weight:700;min-width:60px;text-align:center;font-variant-numeric:tabular-nums;">0 / 0</span>
+      </div>
     </section>
 
-    <!-- Active Day Card -->
+    <!-- Weekly Evaluation -->
+    <section class="grid-eval">
+      <label><span id="lblEvalWeek"></span><input type="text" id="evalWeek" /></label>
+      <label><span id="lblEvalWeight"></span><input type="number" step="0.1" id="evalWeight" /></label>
+      <label><span id="lblEvalWaist"></span><input type="number" step="0.5" id="evalWaist" /></label>
+      <label><span id="lblEvalEffort"></span><input type="number" min="1" max="10" id="evalEffort" /></label>
+      <label><span id="lblEvalNotes"></span><input type="text" id="evalNotes" /></label>
+    </section>
+
+    <!-- Active Day Exercises -->
     <section id="dayContainer"></section>
 
-    <!-- Modified Weekly Schedule Table -->
+    <!-- Weekly Schedule Table -->
     <section class="card">
       <div class="card-head">
         <div>
-          <h2>1. الجدول الأسبوعي الشامل (محدّث)</h2>
-          <div class="ex-sub">مجموع زمن الحصة: 15–20 إحماء + 35–40 مقاومة + 10–15 كارديو ختامي = 60–75 دقيقة</div>
+          <h2 id="tblWeekTitle"></h2>
+          <div class="ex-sub" id="tblWeekSub"></div>
         </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>اليوم</th>
-              <th>نوع الحصة</th>
-              <th>الإحماء</th>
-              <th>المقاومة</th>
-              <th>الكارديو الختامي / الجري</th>
-              <th>المدة الكلية</th>
-              <th>الحالة</th>
-            </tr>
-          </thead>
+          <thead id="weeklyTableHead"></thead>
           <tbody id="weeklyTableBody"></tbody>
         </table>
       </div>
@@ -393,24 +559,13 @@
     <section class="card">
       <div class="card-head">
         <div>
-          <h2>2. جدول متابعة تطور الأوزان (Progressive Overload)</h2>
-          <div class="ex-sub">القاعدة: عند إتمام الحد الأعلى للتكرارات لكل تمرين (10 أو 12 أو 15) في 3 جولات بأداء سليم ← ارفع الوزن 1–2.5 كجم (2.5–5%) الأسبوع القادم.</div>
+          <h2 id="tblOverTitle"></h2>
+          <div class="ex-sub" id="tblOverSub"></div>
         </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>اليوم</th>
-              <th>التمرين</th>
-              <th>الهدف</th>
-              <th>الوزن المرجعي</th>
-              <th>وزن اليوم</th>
-              <th>التكرارات (ج1/ج2/ج3)</th>
-              <th>الهدف للأسبوع القادم</th>
-              <th>الحالة</th>
-            </tr>
-          </thead>
+          <thead id="overloadTableHead"></thead>
           <tbody id="overloadTableBody"></tbody>
         </table>
       </div>
@@ -419,191 +574,647 @@
     <!-- JSON Export Panel -->
     <section class="card" id="jsonPanel" style="display:none;">
       <div class="card-head">
-        <h3>بيانات التتبع المُصدّرة (JSON)</h3>
-        <button id="copyJsonBtn">نسخ JSON</button>
+        <h3 id="jsonTitle"></h3>
+        <button id="copyJsonBtn"></button>
       </div>
       <pre id="jsonOutput"></pre>
     </section>
   </main>
 
+  <footer class="wrap" id="appFooter"></footer>
   <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
 
-  <script>
-    const STORAGE_KEY = "fitness-2026-12-upper-lower-v2";
+  <script type="module">
+    import { ExercisePlayer } from './player.bundle.js';
+
+    const STORAGE_KEY = "coach-aman-3d-ul-v3";
+
+    // Bilingual dictionaries for UI, muscles, and common mistakes from TalktoFit 3D
+    const I18N = {
+      ar: {
+        hdrTitle: "كوتش أمان — تمارين 3D (علوي / سفلي)",
+        hdrSub: "إحماء 15–20 د + مقاومة 35–40 د (دمبل وكابل) + كارديو ختامي 10–15 د = 60–75 دقيقة",
+        chipWeight: (w) => `الوزن الحالي: ${w} كجم`,
+        chipGoal: "الهدف: 80 كجم وبناء العضل (مكيّف للتنشيف الآمن)",
+        chipDays: "الأحد–الخميس (الثلاثاء استشفاء | الجمعة–السبت راحة)",
+        chipRest: "الراحة بين الجولات: 60–90 ث",
+        progressText: (pct, d, t) => `الإنجاز الأسبوعي: ${pct}% (${d} / ${t} تمارين)`,
+        safetySum: "⚠️ تنبيه السلامة — اضغط للتفاصيل",
+        safetyBody: `<p style="margin:4px 0;">• أوقف التمرين فوراً وراجع الطبيب عند أي <strong>ألم حاد، دوخة، ضيق تنفس غير طبيعي، أو ألم في الصدر</strong>.</p><p style="margin:0;">• حافظ على تنفس مستمر ولا تحبس النفس أثناء السكوات أو الرفعة الميتة الرومانية، واشرب ماءً بانتظام.</p>`,
+        exportJson: "تصدير JSON",
+        importJson: "استيراد JSON",
+        copyJson: "نسخ JSON",
+        copied: "تم النسخ ✓",
+        printPdf: "طباعة / PDF",
+        reset: "إعادة ضبط",
+        v3dTitle: "استوديو التمارين ثلاثية الأبعاد (3D)",
+        v3dSub: "حرّك المجسم 360°، أبطئ الحركة، اعزل العضلة، وقارن الأداء الصحيح بالأخطاء الشائعة",
+        canvasHint: "اسحب للدوران 360° · قرّب بالعجلة/الإصبعين",
+        loading: "جارٍ تحميل النموذج ثلاثي الأبعاد...",
+        loadErr: "تعذّر تحميل النموذج ثلاثي الأبعاد. تأكد من فتح الصفحة عبر HTTPS.",
+        male: "ذكر",
+        female: "أنثى",
+        play: "▶ تشغيل",
+        pause: "⏸ إيقاف",
+        speed: "سرعة الحركة",
+        muscles: "العضلات المستهدفة (اضغط لعزل العضلة)",
+        allMuscles: "كل العضلات",
+        mistakes: "مقارنة الأداء (صحيح ⇄ أخطاء شائعة)",
+        goodForm: "✓ الأداء الصحيح",
+        showingGood: (label) => `الآن: الأداء الصحيح${label ? ' — تجنّب: ' + label : ''}`,
+        showingWrong: (label) => `الآن: خطأ شائع — ${label}`,
+        view3d: "🧊 عرض 3D",
+        warmupLbl: "الإحماء:",
+        finisherLbl: "الختام:",
+        totalLbl: "المدة الإجمالية:",
+        modLbl: "تعديل مبسط:",
+        refLbl: "مرجع:",
+        kg: "كجم",
+        bw: "وزن الجسم",
+        restMsg: "يوم راحة واستشفاء كامل لدعم نمو الألياف العضلية. اهتم بالنوم (7–9 ساعات) وشرب الماء وتناول بروتين كافٍ.",
+        evalWeek: "الأسبوع",
+        evalWeight: "وزن الجسم (كجم)",
+        evalWaist: "محيط الخصر (سم)",
+        evalEffort: "معدل الجهد RPE (1–10)",
+        evalNotes: "ملاحظات الأسبوع",
+        evalNotesPh: "النوم، الاستشفاء، الجري...",
+        tblWeekTitle: "1. الجدول الأسبوعي الشامل (محدّث)",
+        tblWeekSub: "مجموع زمن الحصة: 15–20 إحماء + 35–40 مقاومة + 10–15 كارديو ختامي = 60–75 دقيقة",
+        tblWeekHeads: ["اليوم", "نوع الحصة", "الإحماء", "المقاومة", "الكارديو الختامي / الجري", "المدة", "الحالة"],
+        tblOverTitle: "2. جدول متابعة تطور الأوزان (Progressive Overload)",
+        tblOverSub: "القاعدة: عند إتمام الحد الأعلى للتكرارات لكل تمرين (10 أو 12 أو 15) في 3 جولات بأداء سليم ← ارفع الوزن 1–2.5 كجم الأسبوع القادم.",
+        tblOverHeads: ["اليوم", "التمرين", "الهدف", "المرجعي", "وزن اليوم", "التكرارات (ج1/ج2/ج3)", "الهدف القادم", "الحالة"],
+        statusDone: (d, t) => `✓ مكتمل (${d}/${t})`,
+        statusPartial: (d, t) => `جاري (${d}/${t})`,
+        statusPending: "لم يبدأ",
+        statusRest: "راحة",
+        rowDone: "✓ تم",
+        rowPending: "قادم",
+        jsonTitle: "بيانات التتبع المُصدّرة (JSON)",
+        repsPh: "ج1/ج2/ج3",
+        cardioPh: "مثال: 25 د",
+        weightPh: "الوزن (كجم)",
+        nextHold: (w, max) => `${w} كجم (تثبيت حتى ${max}×3)`,
+        nextUp: (a, b) => `ارفع إلى ${a}–${b} كجم ↑`,
+        nextSetWeight: "حدّد الوزن أولاً",
+        nextCardio: "ثبات وتدرّج مريح",
+        nextBwUp: (max, u) => `ممتاز! زد +5 ${u}`,
+        nextBwHold: (max, u) => `هدف: ${max} ${u}`,
+        importOk: "تم استيراد البيانات بنجاح!",
+        importErr: "تعذّر قراءة ملف JSON.",
+        footer: `النماذج ثلاثية الأبعاد من مشروع <a href="https://github.com/cihataykas/talktofit-3d-exercises" target="_blank" rel="noopener">TalktoFit 3D Exercises</a> (رخصة <a href="./TALKTOFIT-LICENSE.txt" target="_blank">MIT</a>) ومعدات الصالة من <a href="https://github.com/devteamdrew/gym3d" target="_blank" rel="noopener">gym3d</a> (<a href="./data/equipment/gym3d-LICENSE.txt" target="_blank">رخصة MIT</a>).`
+      },
+      en: {
+        hdrTitle: "Coach Aman — 3D Exercises (Upper / Lower)",
+        hdrSub: "15–20 min Warm-up + 35–40 min Resistance (Dumbbell & Cable) + 10–15 min Finisher Cardio = 60–75 min",
+        chipWeight: (w) => `Current Weight: ${w} kg`,
+        chipGoal: "Goal: 80 kg & Muscle Build (adaptable for safe cut)",
+        chipDays: "Sun–Thu (Tue Active Recovery | Fri–Sat Rest)",
+        chipRest: "Rest between sets: 60–90 s",
+        progressText: (pct, d, t) => `Weekly Progress: ${pct}% (${d} / ${t} exercises)`,
+        safetySum: "⚠️ Safety Notice — tap for details",
+        safetyBody: `<p style="margin:4px 0;">• Stop immediately and consult a doctor if you feel <strong>sharp pain, dizziness, unusual shortness of breath, or chest pain</strong>.</p><p style="margin:0;">• Breathe steadily (avoid holding your breath during squats or RDLs) and hydrate regularly.</p>`,
+        exportJson: "Export JSON",
+        importJson: "Import JSON",
+        copyJson: "Copy JSON",
+        copied: "Copied ✓",
+        printPdf: "Print / PDF",
+        reset: "Reset",
+        v3dTitle: "Interactive 3D Exercise Studio",
+        v3dSub: "Orbit 360°, slow motion, isolate working muscles, and compare good form vs. common mistakes",
+        canvasHint: "Drag to orbit 360° · Scroll / pinch to zoom",
+        loading: "Loading 3D model...",
+        loadErr: "Failed to load 3D model. Please open via HTTPS.",
+        male: "Male",
+        female: "Female",
+        play: "▶ Play",
+        pause: "⏸ Pause",
+        speed: "Playback Speed",
+        muscles: "Target Muscles (tap to isolate)",
+        allMuscles: "All Muscles",
+        mistakes: "Form Comparison (Good ⇄ Mistakes)",
+        goodForm: "✓ Good Form",
+        showingGood: (label) => `Showing: Good Form${label ? ' — Avoid: ' + label : ''}`,
+        showingWrong: (label) => `Showing: Common Mistake — ${label}`,
+        view3d: "🧊 View 3D",
+        warmupLbl: "Warm-up:",
+        finisherLbl: "Finisher:",
+        totalLbl: "Total Duration:",
+        modLbl: "Simplified:",
+        refLbl: "Ref:",
+        kg: "kg",
+        bw: "Bodyweight",
+        restMsg: "Full rest and recovery day to support muscle growth. Prioritize 7–9 hours of sleep, hydration, and adequate protein.",
+        evalWeek: "Week",
+        evalWeight: "Body Weight (kg)",
+        evalWaist: "Waist (cm)",
+        evalEffort: "Effort RPE (1–10)",
+        evalNotes: "Weekly Notes",
+        evalNotesPh: "Sleep, recovery, running...",
+        tblWeekTitle: "1. Weekly Schedule Overview (Updated)",
+        tblWeekSub: "Total session time: 15–20 warm-up + 35–40 resistance + 10–15 finisher cardio = 60–75 min",
+        tblWeekHeads: ["Day", "Session", "Warm-up", "Resistance", "Finisher Cardio / Run", "Duration", "Status"],
+        tblOverTitle: "2. Progressive Overload Tracker",
+        tblOverSub: "Rule: Once you hit the top rep target (10, 12, or 15) across 3 clean sets, increase weight by 1–2.5 kg next week.",
+        tblOverHeads: ["Day", "Exercise", "Target", "Ref", "Today", "Reps (S1/S2/S3)", "Next Target", "Status"],
+        statusDone: (d, t) => `✓ Done (${d}/${t})`,
+        statusPartial: (d, t) => `Active (${d}/${t})`,
+        statusPending: "Pending",
+        statusRest: "Rest",
+        rowDone: "✓ Done",
+        rowPending: "Pending",
+        jsonTitle: "Exported Tracking Data (JSON)",
+        repsPh: "S1/S2/S3",
+        cardioPh: "e.g. 25 min",
+        weightPh: "Weight (kg)",
+        nextHold: (w, max) => `${w} kg (hold until ${max}×3)`,
+        nextUp: (a, b) => `Increase to ${a}–${b} kg ↑`,
+        nextSetWeight: "Set weight first",
+        nextCardio: "Steady & easy pace",
+        nextBwUp: (max, u) => `Great! Add +5 ${u}`,
+        nextBwHold: (max, u) => `Goal: ${max} ${u}`,
+        importOk: "Backup imported successfully!",
+        importErr: "Could not read JSON file.",
+        footer: `3D models by <a href="https://github.com/cihataykas/talktofit-3d-exercises" target="_blank" rel="noopener">TalktoFit 3D Exercises</a> (<a href="./TALKTOFIT-LICENSE.txt" target="_blank">MIT License</a>). Gym equipment from <a href="https://github.com/devteamdrew/gym3d" target="_blank" rel="noopener">gym3d</a> (<a href="./data/equipment/gym3d-LICENSE.txt" target="_blank">MIT License</a>).`
+      }
+    };
+
+    const MUSCLE_AR = {
+      "Adductors": "المقربة (الداخلية)", "Biceps": "البايسبس", "Calves": "السمانة",
+      "Chest": "الصدر", "Core": "الجذع والبطن", "Forearms": "الساعدان",
+      "Front Delts": "الكتف الأمامي", "Glutes": "الأرداف", "Hamstrings": "الفخذ الخلفي",
+      "Hip Flexors": "مثنيات الورك", "Lats": "الظهر العريض", "Lower Back": "أسفل الظهر",
+      "Obliques": "الخواصر", "Quads": "الفخذ الأمامي", "Rear Delts": "الكتف الخلفي",
+      "Side Delts": "الكتف الجانبي", "Traps": "الترابيس", "Triceps": "الترايسبس",
+      "Upper Back": "أعلى الظهر"
+    };
+
+    const MISTAKE_AR = {
+      "Arms do not straighten": "عدم فرد الذراعين بالكامل",
+      "Arms go too high": "رفع الذراعين أكثر من اللازم",
+      "Arms stop short": "توقف الذراعين مبكراً",
+      "Back knee stays too high": "بقاء الركبة الخلفية مرتفعة",
+      "Back rounds": "تقوس الظهر",
+      "Bar stops too high": "توقف البار عالياً جداً",
+      "Body swings to help": "تأرجح الجسم للمساعدة",
+      "Elbows bend too much": "ثني المرفقين أكثر من اللازم",
+      "Elbows drift forward": "انزلاق المرفقين للأمام",
+      "Elbows drop": "هبوط المرفقين",
+      "Elbows flare out": "ابتعاد المرفقين للخارج",
+      "Foot lands too far in front": "هبوط القدم بعيداً للأمام",
+      "Head drops forward": "سقوط الرأس للأمام",
+      "Heels come off the floor": "ارتفاع الكعبين عن الأرض",
+      "Hips are too high": "ارتفاع الحوض أكثر من اللازم",
+      "Hips come off the bench": "ارتفاع الحوض عن البنش",
+      "Hips sag": "هبوط الحوض للأسفل",
+      "Hips stop too low": "توقف الحوض منخفضاً",
+      "Knees cave in": "انحراف الركبتين للداخل",
+      "Leaning back at the top": "الميل للخلف أعلى الحركة",
+      "Leaning back to pull": "الميل للخلف أثناء السحب",
+      "Leaning far back": "الميل المفرط للخلف",
+      "Leaning on the weight": "الاتكاء على الوزن",
+      "Leaning over to push off": "الميل للأمام عند الدفع",
+      "Lower back arches": "تقوس أسفل الظهر",
+      "Only half of the way down": "نصف مدى النزول فقط",
+      "Only the arms move": "حركة الذراعين فقط",
+      "Rushing the reps": "التسرّع في التكرارات",
+      "Shoulders creep up to the ears": "ارتفاع الأكتاف نحو الأذنين",
+      "Squatting instead of hinging": "ثني الركبتين بدلاً من مفصل الورك",
+      "Too much up and down": "ارتداد مفرط للأعلى والأسفل",
+      "Torso tips over the front leg": "ميل الجذع فوق الرجل الأمامية",
+      "Upper back slouches": "انحناء أعلى الظهر",
+      "Weight drifts forward": "ابتعاد الوزن للأمام",
+      "Wrists bend back": "انثناء الرسغين للخلف"
+    };
+
+    const EXTRA_3D = [
+      { id3d: "incline-treadmill-walk", nameAr: "إحماء: مشي سريع بميلان خفيف", nameEn: "Warm-up: Incline Treadmill Walk" }
+    ];
 
     const PROGRAM = [
       {
         id: "sun",
-        shortDay: "الأحد",
-        label: "الأحد — علوي أ",
-        title: "علوي أ (Upper A) — دفع وصدر وأكتاف",
-        totalTime: "60–75 د",
-        warmupShort: "15–20 د سير/إليبتيكال + مفاصل",
-        resistanceShort: "35–40 د دمبل وكابل",
-        finisherShort: "10–15 د دراجة ثابتة متوسطة",
-        warmup: "15–20 د كارديو إحماء (سير أو إليبتيكال) + 3–5 د تهيئة مفاصل",
-        finisher: "10–15 د دراجة ثابتة متوسطة + 5 د إطالات",
-        image: "./ul_upper_a_1798107756566.jpg",
-        imageCap: "حركة المدرب (من اليسار): 1. ضغط صدر · 2. سحب كابل أفقي · 3. رفرفة جانبية · 4. دفع ترايسبس",
+        shortAr: "الأحد", shortEn: "Sun",
+        labelAr: "الأحد — علوي أ", labelEn: "Sun — Upper A",
+        titleAr: "علوي أ (Upper A) — دفع وصدر وأكتاف", titleEn: "Upper A — Push, Chest & Shoulders",
+        totalAr: "60–75 د", totalEn: "60–75 min",
+        warmupShortAr: "15–20 د سير/إليبتيكال + مفاصل", warmupShortEn: "15–20m treadmill/elliptical + mobility",
+        resShortAr: "35–40 د دمبل وكابل", resShortEn: "35–40m dumbbell & cable",
+        finShortAr: "10–15 د دراجة ثابتة متوسطة", finShortEn: "10–15m moderate stationary bike",
+        warmupAr: "15–20 د كارديو إحماء (سير أو إليبتيكال) + 3–5 د تهيئة مفاصل",
+        warmupEn: "15–20 min cardio warm-up (treadmill/elliptical) + 3–5 min joint mobility",
+        finAr: "10–15 د دراجة ثابتة متوسطة + 5 د إطالات",
+        finEn: "10–15 min moderate bike + 5 min stretching",
         exercises: [
-          { id: "bench", name: "ضغط صدر بالدمبل مستوي", sets: "3–4 × 10–12", ref: 15, targetMax: 12, unit: "تكرار", mod: "زاوية مائلة خفيفة أو تقليل مدى النزول لحماية الكتف" },
-          { id: "row", name: "سحب كابل أفقي جالس", sets: "3–4 × 12", ref: 30, targetMax: 12, unit: "تكرار", mod: "قبضة واسعة لتقليل الحمل عن أسفل الظهر" },
-          { id: "lat", name: "رفرفة جانبية بالدمبل", sets: "3 × 12–15", ref: 7, targetMax: 15, unit: "تكرار", mod: "يد واحدة مع الاستناد على البنش لثبات أعلى" },
-          { id: "tri", name: "دفع ترايسبس بالكابل", sets: "3 × 12–15", ref: 25, targetMax: 15, unit: "تكرار", mod: "مسطرة مستقيمة بدلاً من الحبل لتحكم أسهل" }
+          { id: "bench", id3d: "dumbbell-bench-press", nameAr: "ضغط صدر بالدمبل مستوي", nameEn: "Dumbbell Bench Press", sets: "3–4 × 10–12", ref: 15, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "زاوية مائلة خفيفة أو تقليل مدى النزول لحماية الكتف", modEn: "Slight incline or reduced ROM to protect shoulders" },
+          { id: "row", id3d: "wide-grip-seated-cable-row", nameAr: "سحب كابل أفقي جالس", nameEn: "Wide-Grip Seated Cable Row", sets: "3–4 × 12", ref: 30, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "قبضة واسعة لتقليل الحمل عن أسفل الظهر", modEn: "Wide grip to reduce lower-back load" },
+          { id: "lat", id3d: "dumbbell-lateral-raise", nameAr: "رفرفة جانبية بالدمبل", nameEn: "Dumbbell Lateral Raise", sets: "3 × 12–15", ref: 7, targetMax: 15, unitAr: "تكرار", unitEn: "reps", modAr: "يد واحدة مع الاستناد على البنش لثبات أعلى", modEn: "Single-arm braced on a bench for stability" },
+          { id: "tri", id3d: "cable-rope-pushdown", nameAr: "دفع ترايسبس بالكابل", nameEn: "Cable Rope Pushdown", sets: "3 × 12–15", ref: 25, targetMax: 15, unitAr: "تكرار", unitEn: "reps", modAr: "مسطرة مستقيمة بدلاً من الحبل لتحكم أسهل", modEn: "Straight bar instead of rope for easier control" }
         ]
       },
       {
         id: "mon",
-        shortDay: "الإثنين",
-        label: "الإثنين — سفلي أ",
-        title: "سفلي أ (Lower A) — أرجل أمامية وجذع",
-        totalTime: "60–75 د",
-        warmupShort: "15–20 د إليبتيكال/سير + حوض وكاحل",
-        resistanceShort: "35–40 د دمبل وكابل",
-        finisherShort: "10–15 د إليبتيكال معتدل",
-        warmup: "15–20 د إليبتيكال أو سير + تهيئة حوض وكاحل",
-        finisher: "10–15 د إليبتيكال معتدل + 5 د إطالات",
-        image: "./ul_lower_a_1798107779284.jpg",
-        imageCap: "حركة المدرب (من اليسار): 1. سكوات الكأس · 2. طعن ثابت · 3. سحب بين الساقين · 4. بلانك",
+        shortAr: "الإثنين", shortEn: "Mon",
+        labelAr: "الإثنين — سفلي أ", labelEn: "Mon — Lower A",
+        titleAr: "سفلي أ (Lower A) — أرجل أمامية وجذع", titleEn: "Lower A — Quads & Core",
+        totalAr: "60–75 د", totalEn: "60–75 min",
+        warmupShortAr: "15–20 د إليبتيكال/سير + حوض", warmupShortEn: "15–20m elliptical/treadmill + hips",
+        resShortAr: "35–40 د دمبل وكابل", resShortEn: "35–40m dumbbell & cable",
+        finShortAr: "10–15 د إليبتيكال معتدل", finShortEn: "10–15m moderate elliptical",
+        warmupAr: "15–20 د إليبتيكال أو سير + تهيئة حوض وكاحل",
+        warmupEn: "15–20 min elliptical/treadmill + hip & ankle mobility",
+        finAr: "10–15 د إليبتيكال معتدل + 5 د إطالات",
+        finEn: "10–15 min moderate elliptical + 5 min stretching",
         exercises: [
-          { id: "goblet", name: "سكوات الكأس بالدمبل", sets: "3–4 × 10–12", ref: 12, targetMax: 12, unit: "تكرار", mod: "النزول حتى ملامسة بنش خلفي (Box Squat)" },
-          { id: "lunge", name: "طعن ثابت بالدمبل", sets: "3 × 10 / رجل", ref: 15, targetMax: 10, unit: "لكل رجل", mod: "وزن الجسم أو الاستناد بيد واحدة على العمود" },
-          { id: "pullthrough", name: "سحب كابل بين الساقين", sets: "3 × 12–15", ref: 0, targetMax: 15, unit: "تكرار", mod: "تخفيف الوزن مع التركيز على دفع الحوض للخلف" },
-          { id: "plank", name: "بلانك (ثواني)", sets: "3 × 30–45 ث", ref: 0, targetMax: 45, unit: "ثانية", isBodyweight: true, mod: "الارتكاز على الركبتين عند الإرهاق" }
+          { id: "goblet", id3d: "dumbbell-goblet-squat", nameAr: "سكوات الكأس بالدمبل", nameEn: "Dumbbell Goblet Squat", sets: "3–4 × 10–12", ref: 12, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "النزول حتى ملامسة بنش خلفي (Box Squat)", modEn: "Squat down to touch a bench behind you (Box Squat)" },
+          { id: "lunge", id3d: "dumbbell-goblet-split-squat", nameAr: "طعن ثابت بالدمبل", nameEn: "Static Split Squat", sets: "3 × 10 / leg", ref: 15, targetMax: 10, unitAr: "لكل رجل", unitEn: "per leg", modAr: "وزن الجسم أو الاستناد بيد واحدة للتوازن", modEn: "Bodyweight or light support for balance" },
+          { id: "pullthrough", id3d: "cable-pull-through", nameAr: "سحب كابل بين الساقين", nameEn: "Cable Pull Through", sets: "3 × 12–15", ref: 0, targetMax: 15, unitAr: "تكرار", unitEn: "reps", modAr: "تخفيف الوزن والتركيز على دفع الحوض للخلف", modEn: "Lighter load focusing on clean hip hinge" },
+          { id: "plank", id3d: "front-plank-on-elbows", nameAr: "بلانك (ثواني)", nameEn: "Front Plank on Elbows", sets: "3 × 30–45 s", ref: 0, targetMax: 45, unitAr: "ثانية", unitEn: "sec", isBodyweight: true, modAr: "الارتكاز على الركبتين عند الإرهاق", modEn: "Drop to knees if lower back tires" }
         ]
       },
       {
         id: "tue",
-        shortDay: "الثلاثاء",
-        label: "الثلاثاء — استشفاء",
-        title: "استشفاء نشط / جري خارجي خفيف",
-        totalTime: "25–40 د",
-        warmupShort: "5 د مشي إحماء",
-        resistanceShort: "—",
-        finisherShort: "20–30 د جري خفيف + 5–10 د إطالات",
-        warmup: "مشي إحماء 5 دقائق",
-        finisher: "إطالات ثابتة كاملة للجسم 5–10 دقائق",
-        image: "./ul_recovery_cardio_1798107797711.jpg",
-        imageCap: "حركة المدرب (من اليسار): 1. مشي سريع أو جري خارجي خفيف · 2. إطالات ثابتة للفخذين",
+        shortAr: "الثلاثاء", shortEn: "Tue",
+        labelAr: "الثلاثاء — استشفاء", labelEn: "Tue — Recovery",
+        titleAr: "استشفاء نشط / جري خارجي خفيف", titleEn: "Active Recovery / Easy Run",
+        totalAr: "25–40 د", totalEn: "25–40 min",
+        warmupShortAr: "5 د مشي إحماء", warmupShortEn: "5m easy walk",
+        resShortAr: "—", resShortEn: "—",
+        finShortAr: "20–30 د جري خفيف + 5–10 د إطالات", finShortEn: "20–30m easy run + 5–10m stretch",
+        warmupAr: "مشي إحماء 5 دقائق", warmupEn: "5 min easy warm-up walk",
+        finAr: "إطالات ثابتة كاملة للجسم 5–10 دقائق", finEn: "5–10 min full-body static stretching",
         exercises: [
-          { id: "run_tue", name: "جري خارجي خفيف أو مشي سريع", sets: "20–30 د", ref: 0, targetMax: 0, unit: "دقيقة", isCardio: true, mod: "تناوب مشي/هرولة للحفاظ على نبض منخفض" }
+          { id: "run_tue", id3d: "treadmill-run", nameAr: "جري خارجي خفيف أو مشي سريع", nameEn: "Easy Run / Brisk Walk", sets: "20–30 min", ref: 0, targetMax: 0, unitAr: "دقيقة", unitEn: "min", isCardio: true, modAr: "تناوب مشي/هرولة للحفاظ على نبض منخفض", modEn: "Alternate walking & light jogging for low heart rate" }
         ]
       },
       {
         id: "wed",
-        shortDay: "الأربعاء",
-        label: "الأربعاء — علوي ب",
-        title: "علوي ب (Upper B) — سحب وظهر وذراعين",
-        totalTime: "60–75 د",
-        warmupShort: "15–20 د سير + تهيئة أكتاف",
-        resistanceShort: "35–40 د دمبل وكابل",
-        finisherShort: "10–15 د جري خارجي / مشي سريع",
-        warmup: "15–20 د كارديو إحماء على السير + تهيئة أكتاف",
-        finisher: "15 د جري خارجي خفيف أو مشي سريع + 5 د إطالات",
-        image: "./ul_upper_b_1798107799170.jpg",
-        imageCap: "حركة المدرب (من اليسار): 1. سحب علوي · 2. ضغط أكتاف · 3. سحب وجه · 4. مرجحة بايسبس",
+        shortAr: "الأربعاء", shortEn: "Wed",
+        labelAr: "الأربعاء — علوي ب", labelEn: "Wed — Upper B",
+        titleAr: "علوي ب (Upper B) — سحب وظهر وذراعين", titleEn: "Upper B — Pull, Back & Arms",
+        totalAr: "60–75 د", totalEn: "60–75 min",
+        warmupShortAr: "15–20 د سير + أكتاف", warmupShortEn: "15–20m treadmill + shoulders",
+        resShortAr: "35–40 د دمبل وكابل", resShortEn: "35–40m dumbbell & cable",
+        finShortAr: "10–15 د جري خارجي / مشي سريع", finShortEn: "10–15m easy run / brisk walk",
+        warmupAr: "15–20 د كارديو إحماء على السير + تهيئة أكتاف", warmupEn: "15–20 min treadmill warm-up + shoulder mobility",
+        finAr: "15 د جري خارجي خفيف أو مشي سريع + 5 د إطالات", finEn: "15 min easy run/walk + 5 min stretching",
         exercises: [
-          { id: "pulldown", name: "سحب علوي واسع بالكابل", sets: "3–4 × 10–12", ref: 30, targetMax: 12, unit: "تكرار", mod: "قبضة موازية ضيقة أمام الصدر لراحة الكتف" },
-          { id: "ohp", name: "ضغط أكتاف بالدمبل جالساً", sets: "3–4 × 10–12", ref: 10, targetMax: 12, unit: "تكرار", mod: "التناوب بين الذراعين مع إسناد الظهر جيداً" },
-          { id: "facepull", name: "سحب وجه بالحبل بالكابل", sets: "3 × 15", ref: 0, targetMax: 15, unit: "تكرار", mod: "الجلوس على بنش مقابل للكابل لمنع التأرجح" },
-          { id: "curl", name: "مرجحة بايسبس بالكابل", sets: "3 × 12", ref: 0, targetMax: 12, unit: "تكرار", mod: "دمبل بالتناوب مع تثبيت المرفقين" }
+          { id: "pulldown", id3d: "wide-grip-lat-pulldown", nameAr: "سحب علوي واسع بالكابل", nameEn: "Wide-Grip Lat Pulldown", sets: "3–4 × 10–12", ref: 30, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "قبضة موازية ضيقة أمام الصدر لراحة الكتف", modEn: "Neutral close grip in front of chest for shoulder comfort" },
+          { id: "ohp", id3d: "dumbbell-seated-overhead-press", nameAr: "ضغط أكتاف بالدمبل جالساً", nameEn: "Seated Dumbbell Overhead Press", sets: "3–4 × 10–12", ref: 10, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "التناوب بين الذراعين مع إسناد الظهر جيداً", modEn: "Alternate arms with firm back support" },
+          { id: "facepull", id3d: "cable-rope-face-pulls", nameAr: "سحب وجه بالحبل بالكابل", nameEn: "Cable Rope Face Pulls", sets: "3 × 15", ref: 0, targetMax: 15, unitAr: "تكرار", unitEn: "reps", modAr: "الجلوس على بنش مقابل للكابل لمنع التأرجح", modEn: "Perform seated to prevent torso swing" },
+          { id: "curl", id3d: "cable-bar-curl", nameAr: "مرجحة بايسبس بالكابل", nameEn: "Cable Bar Curl", sets: "3 × 12", ref: 0, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "دمبل بالتناوب مع تثبيت المرفقين", modEn: "Alternating dumbbells keeping elbows pinned" }
         ]
       },
       {
         id: "thu",
-        shortDay: "الخميس",
-        label: "الخميس — سفلي ب",
-        title: "سفلي ب + جذع (Lower B) — أرجل خلفية وتوازن",
-        totalTime: "60–75 د",
-        warmupShort: "15–20 د كارديو + مرجحة ساقين",
-        resistanceShort: "35–40 د دمبل وكابل",
-        finisherShort: "10–15 د دراجة أو إليبتيكال خفيف",
-        warmup: "15–20 د كارديو إحماء + مرجحة ساقين",
-        finisher: "10 د دراجة أو إليبتيكال خفيف + 5 د إطالات",
-        image: "./ul_lower_b_1798107797224.jpg",
-        imageCap: "حركة المدرب (من اليسار): 1. رفعة ميتة رومانية · 2. صعود البنش · 3. لف الجذع · 4. جسر الحوض",
+        shortAr: "الخميس", shortEn: "Thu",
+        labelAr: "الخميس — سفلي ب", labelEn: "Thu — Lower B",
+        titleAr: "سفلي ب + جذع (Lower B) — أرجل خلفية وتوازن", titleEn: "Lower B + Core — Posterior Chain & Balance",
+        totalAr: "60–75 د", totalEn: "60–75 min",
+        warmupShortAr: "15–20 د كارديو + مرجحة ساقين", warmupShortEn: "15–20m cardio + leg swings",
+        resShortAr: "35–40 د دمبل وكابل", resShortEn: "35–40m dumbbell & cable",
+        finShortAr: "10–15 د دراجة أو إليبتيكال خفيف", finShortEn: "10–15m light bike/elliptical",
+        warmupAr: "15–20 د كارديو إحماء + مرجحة ساقين", warmupEn: "15–20 min cardio warm-up + leg swings",
+        finAr: "10 د دراجة أو إليبتيكال خفيف + 5 د إطالات", finEn: "10 min light bike/elliptical + 5 min stretching",
         exercises: [
-          { id: "rdl", name: "رفعة ميتة رومانية بالدمبل", sets: "3 × 10–12", ref: 0, targetMax: 12, unit: "تكرار", mod: "تقليل مدى النزول لما تحت الركبة مع استقامة الظهر" },
-          { id: "stepup", name: "صعود البنش بالدمبل", sets: "3 × 10 / رجل", ref: 0, targetMax: 10, unit: "لكل رجل", mod: "منصة منخفضة بدون أوزان أو استناد للتوازن" },
-          { id: "woodchop", name: "لف الجذع بالكابل", sets: "3 × 12 / جهة", ref: 0, targetMax: 12, unit: "لكل جهة", mod: "استبداله بتمرين الذبابة الميتة (Dead Bug)" },
-          { id: "bridge", name: "تمرين الجسر للحوض", sets: "3 × 15", ref: 0, targetMax: 15, unit: "تكرار", isBodyweight: true, mod: "وزن الجسم مع تثبيت ثانيتين في الأعلى" }
+          { id: "rdl", id3d: "deficit-dumbbell-romanian-deadlift", nameAr: "رفعة ميتة رومانية بالدمبل", nameEn: "Dumbbell Romanian Deadlift", sets: "3 × 10–12", ref: 0, targetMax: 12, unitAr: "تكرار", unitEn: "reps", modAr: "تقليل مدى النزول لما تحت الركبة مع استقامة الظهر", modEn: "Lower just below knees keeping a flat back" },
+          { id: "stepup", id3d: "dumbbell-step-up-low", nameAr: "صعود البنش بالدمبل", nameEn: "Dumbbell Step-Up (Low)", sets: "3 × 10 / leg", ref: 0, targetMax: 10, unitAr: "لكل رجل", unitEn: "per leg", modAr: "منصة منخفضة بدون أوزان أو استناد للتوازن", modEn: "Lower box with bodyweight or support" },
+          { id: "woodchop", id3d: "cable-wood-chopper", nameAr: "لف الجذع بالكابل", nameEn: "Cable Wood Chopper", sets: "3 × 12 / side", ref: 0, targetMax: 12, unitAr: "لكل جهة", unitEn: "per side", modAr: "استبداله بتمرين الذبابة الميتة (Dead Bug)", modEn: "Swap for floor Dead Bug if needed" },
+          { id: "bridge", id3d: "glute-bridge", nameAr: "تمرين الجسر للحوض", nameEn: "Glute Bridge", sets: "3 × 15", ref: 0, targetMax: 15, unitAr: "تكرار", unitEn: "reps", isBodyweight: true, modAr: "وزن الجسم مع تثبيت ثانيتين في الأعلى", modEn: "Bodyweight with a 2-second squeeze at top" }
         ]
       },
       {
-        id: "fri",
-        shortDay: "الجمعة",
-        label: "الجمعة — راحة",
-        title: "راحة تامة — استشفاء عضلي كامل",
-        totalTime: "—",
-        warmupShort: "—",
-        resistanceShort: "—",
-        finisherShort: "نوم جيد وترطيب",
-        warmup: "—",
-        finisher: "نوم جيد وترطيب",
+        id: "fri", shortAr: "الجمعة", shortEn: "Fri",
+        labelAr: "الجمعة — راحة", labelEn: "Fri — Rest",
+        titleAr: "راحة تامة — استشفاء عضلي كامل", titleEn: "Full Rest — Recovery",
+        totalAr: "—", totalEn: "—",
+        warmupShortAr: "—", warmupShortEn: "—", resShortAr: "—", resShortEn: "—",
+        finShortAr: "نوم جيد وترطيب", finShortEn: "Good sleep & hydration",
+        warmupAr: "—", warmupEn: "—", finAr: "نوم جيد وترطيب", finEn: "Good sleep & hydration",
         exercises: []
       },
       {
-        id: "sat",
-        shortDay: "السبت",
-        label: "السبت — راحة",
-        title: "راحة تامة — تجهيز للأسبوع الجديد",
-        totalTime: "—",
-        warmupShort: "—",
-        resistanceShort: "—",
-        finisherShort: "مشي خفيف اختياري",
-        warmup: "—",
-        finisher: "مشي خفيف اختياري",
+        id: "sat", shortAr: "السبت", shortEn: "Sat",
+        labelAr: "السبت — راحة", labelEn: "Sat — Rest",
+        titleAr: "راحة تامة — تجهيز للأسبوع الجديد", titleEn: "Full Rest — Prepare Next Week",
+        totalAr: "—", totalEn: "—",
+        warmupShortAr: "—", warmupShortEn: "—", resShortAr: "—", resShortEn: "—",
+        finShortAr: "مشي خفيف اختياري", finShortEn: "Optional light walk",
+        warmupAr: "—", warmupEn: "—", finAr: "مشي خفيف اختياري", finEn: "Optional light walk",
         exercises: []
       }
     ];
 
+    const ALL_EX = PROGRAM.flatMap(d => d.exercises);
+
     let state = loadState();
+    let lang = state.lang || "ar";
     let activeDayId = PROGRAM[0].id;
+    let catalog = [];
+    let player = null;
+    let current3dId = "dumbbell-bench-press";
+    let currentSex = "male";
+    let currentSpeed = 1;
+    let selectedMuscle = 0;
+    let selectedMistake = null; // { id, region, label }
+    let showingWrong = true;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fitness-2026-12-upper-lower-v1");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fitness-2026-12-upper-lower-v2");
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           return {
-            eval: { week: "الأسبوع 1", weight: "79", waist: "", effort: "", notes: "", ...(parsed.eval || {}) },
-            logs: parsed.logs || {}
+            lang: p.lang || "ar",
+            eval: { week: "Week 1", weight: "79", waist: "", effort: "", notes: "", ...(p.eval || {}) },
+            logs: p.logs || {}
           };
         }
       } catch (_) {}
-      return {
-        eval: { week: "الأسبوع 1", weight: "79", waist: "", effort: "", notes: "" },
-        logs: {}
-      };
+      return { lang: "ar", eval: { week: "Week 1", weight: "79", waist: "", effort: "", notes: "" }, logs: {} };
     }
 
     function saveState() {
+      state.lang = lang;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       updateProgress();
       renderWeeklyTable();
       renderOverloadTable();
-      const wChip = document.getElementById("chipWeight");
-      if (wChip) wChip.textContent = `الوزن الحالي: ${state.eval.weight || "79"} كجم`;
+      document.getElementById("chipWeight").textContent = I18N[lang].chipWeight(state.eval.weight || "79");
     }
 
+    function t() { return I18N[lang]; }
+    function exName(ex) { return lang === "ar" ? ex.nameAr : ex.nameEn; }
+    function exUnit(ex) { return lang === "ar" ? ex.unitAr : ex.unitEn; }
+    function muscleLabel(name) { return lang === "ar" ? (MUSCLE_AR[name] || name) : name; }
+    function mistakeLabel(label) { return lang === "ar" ? (MISTAKE_AR[label] || label) : label; }
+
     function calcNextWeight(ex, weightStr, repsStr) {
-      if (ex.isCardio) return { text: "ثبات وتدرّج مريح", ready: false };
+      const tr = t();
+      if (ex.isCardio) return { text: tr.nextCardio, ready: false };
       if (ex.isBodyweight) {
         const parts = (repsStr || "").split("/").map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
-        if (parts.length >= 3 && parts.every(n => n >= ex.targetMax)) {
-          return { text: `ممتاز! زد +5 ${ex.unit}`, ready: true };
-        }
-        return { text: `هدف: ${ex.targetMax} ${ex.unit}`, ready: false };
+        if (parts.length >= 3 && parts.every(n => n >= ex.targetMax)) return { text: tr.nextBwUp(ex.targetMax, exUnit(ex)), ready: true };
+        return { text: tr.nextBwHold(ex.targetMax, exUnit(ex)), ready: false };
       }
       const w = parseFloat(weightStr) || ex.ref || 0;
-      if (!w) return { text: "حدّد الوزن أولاً", ready: false };
+      if (!w) return { text: tr.nextSetWeight, ready: false };
       const parts = (repsStr || "").split("/").map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
       if (parts.length >= 3 && parts.every(n => n >= ex.targetMax)) {
-        const incLow = (w + 1).toFixed(1).replace(/\.0$/, "");
-        const incHigh = (w + 2.5).toFixed(1).replace(/\.0$/, "");
-        return { text: `ارفع إلى ${incLow}–${incHigh} كجم ↑`, ready: true };
+        const a = (w + 1).toFixed(1).replace(/\.0$/, "");
+        const b = (w + 2.5).toFixed(1).replace(/\.0$/, "");
+        return { text: tr.nextUp(a, b), ready: true };
       }
-      return { text: `${w} كجم (تثبيت حتى ${ex.targetMax}×3)`, ready: false };
+      return { text: tr.nextHold(w, ex.targetMax), ready: false };
+    }
+
+    // =========================================================================
+    // 3D PLAYER INITIALIZATION & CONTROLS
+    // =========================================================================
+    async function init3D() {
+      try {
+        const res = await fetch("./data/catalog.json");
+        catalog = await res.json();
+      } catch (_) { catalog = []; }
+
+      populate3dSelect();
+
+      const canvas = document.getElementById("playerCanvas");
+      const slider = document.getElementById("frameSlider");
+      const frameLbl = document.getElementById("frameLabel");
+
+      player = new ExercisePlayer(canvas, {
+        data: "./data",
+        accent: 0xff5a4e,
+        onFrame: (f) => {
+          const total = player.frames || 0;
+          if (total > 0) {
+            slider.max = String(total - 1);
+            slider.value = String(f);
+            frameLbl.textContent = `${f + 1} / ${total}`;
+          }
+        },
+        onMuscle: (m) => {
+          selectedMuscle = m;
+          render3dControls();
+        }
+      });
+
+      slider.addEventListener("input", () => {
+        if (!player) return;
+        player.pause();
+        player.seek(Number(slider.value));
+        document.getElementById("playPauseBtn").textContent = t().play;
+      });
+
+      document.getElementById("playPauseBtn").onclick = () => {
+        if (!player) return;
+        if (player.playing) {
+          player.pause();
+          document.getElementById("playPauseBtn").textContent = t().play;
+        } else {
+          player.play();
+          document.getElementById("playPauseBtn").textContent = t().pause;
+        }
+      };
+
+      document.getElementById("sexMaleBtn").onclick = () => { currentSex = "male"; updateSexButtons(); load3d(current3dId); };
+      document.getElementById("sexFemaleBtn").onclick = () => { currentSex = "female"; updateSexButtons(); load3d(current3dId); };
+      document.getElementById("v3dExerciseSelect").onchange = (e) => load3d(e.target.value);
+
+      updateSexButtons();
+      renderSpeedButtons();
+      await load3d(current3dId);
+    }
+
+    function populate3dSelect() {
+      const sel = document.getElementById("v3dExerciseSelect");
+      const list = [
+        ...ALL_EX.map(e => ({ id3d: e.id3d, label: lang === "ar" ? `${e.nameAr}` : `${e.nameEn}` })),
+        ...EXTRA_3D.map(e => ({ id3d: e.id3d, label: lang === "ar" ? e.nameAr : e.nameEn }))
+      ];
+      sel.innerHTML = list.map(item => `<option value="${item.id3d}" ${item.id3d === current3dId ? 'selected' : ''}>${item.label}</option>`).join("");
+    }
+
+    function updateSexButtons() {
+      const m = document.getElementById("sexMaleBtn");
+      const f = document.getElementById("sexFemaleBtn");
+      m.textContent = t().male;
+      f.textContent = t().female;
+      if (currentSex === "male") {
+        m.style.cssText = "padding:5px 11px;background:#D4AF37;color:#0B1B3D;border-color:#D4AF37;";
+        f.style.cssText = "padding:5px 11px;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);";
+      } else {
+        f.style.cssText = "padding:5px 11px;background:#D4AF37;color:#0B1B3D;border-color:#D4AF37;";
+        m.style.cssText = "padding:5px 11px;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);";
+      }
+    }
+
+    function renderSpeedButtons() {
+      const row = document.getElementById("speedRow");
+      row.innerHTML = [0.25, 0.5, 1, 1.5, 2].map(sp => {
+        const active = sp === currentSpeed ? "active" : "";
+        return `<button class="pill-btn ${active}" data-sp="${sp}">${sp}×</button>`;
+      }).join("");
+      row.querySelectorAll("button").forEach(b => {
+        b.onclick = () => {
+          currentSpeed = Number(b.dataset.sp);
+          if (player) player.speed = currentSpeed;
+          renderSpeedButtons();
+        };
+      });
+    }
+
+    async function load3d(id3d, scroll = false) {
+      current3dId = id3d;
+      const sel = document.getElementById("v3dExerciseSelect");
+      if (sel) sel.value = id3d;
+      selectedMuscle = 0;
+      selectedMistake = null;
+      showingWrong = true;
+      if (scroll) document.getElementById("viewer3dSection").scrollIntoView({ behavior: "smooth", block: "start" });
+
+      const loader = document.getElementById("canvasLoading");
+      loader.style.display = "flex";
+      loader.textContent = t().loading;
+
+      try {
+        const entry = catalog.find(c => c.id === id3d);
+        const shares = entry ? (entry.muscles || []).map(m => m.share ?? 1) : [];
+        if (player) {
+          await player.load(id3d, currentSex, shares);
+          player.speed = currentSpeed;
+          player.play();
+          document.getElementById("playPauseBtn").textContent = t().pause;
+        }
+        loader.style.display = "none";
+      } catch (err) {
+        console.error(err);
+        loader.textContent = t().loadErr;
+      }
+      render3dControls();
+    }
+
+    function render3dControls() {
+      const tr = t();
+      const entry = catalog.find(c => c.id === current3dId);
+      const mRow = document.getElementById("musclesRow");
+      const kRow = document.getElementById("mistakesRow");
+      const hint = document.getElementById("formHintBox");
+
+      if (!entry) {
+        mRow.innerHTML = "";
+        kRow.innerHTML = "";
+        hint.className = "form-hint";
+        hint.textContent = tr.showingGood("");
+        return;
+      }
+
+      // Muscles
+      const muscles = entry.muscles || [];
+      mRow.innerHTML = `<button class="pill-btn muscle ${selectedMuscle === 0 ? 'active' : ''}" data-m="0">${tr.allMuscles}</button>` +
+        muscles.map((m, idx) => `<button class="pill-btn muscle ${selectedMuscle === idx + 1 ? 'active' : ''}" data-m="${idx + 1}">${muscleLabel(m.name)}</button>`).join("");
+      mRow.querySelectorAll("button").forEach(b => {
+        b.onclick = () => {
+          selectedMuscle = Number(b.dataset.m);
+          if (player) player.select(selectedMuscle);
+          render3dControls();
+        };
+      });
+
+      // Mistakes comparison
+      const mistakes = entry.mistakes || [];
+      const goodActive = !selectedMistake || !showingWrong;
+      kRow.innerHTML = `<button class="pill-btn good ${goodActive ? 'active' : ''}" data-k="good">${tr.goodForm}</button>` +
+        mistakes.map(mk => {
+          const isAct = selectedMistake && selectedMistake.id === mk.id && showingWrong;
+          return `<button class="pill-btn mistake ${isAct ? 'active' : ''}" data-k="${mk.id}">${mistakeLabel(mk.label)}</button>`;
+        }).join("");
+
+      kRow.querySelectorAll("button").forEach(b => {
+        b.onclick = () => {
+          const key = b.dataset.k;
+          if (key === "good") {
+            showingWrong = false;
+            if (player) player.compare(selectedMistake ? { id: selectedMistake.id, region: selectedMistake.region } : null, false);
+          } else {
+            const mk = mistakes.find(x => x.id === key);
+            if (mk) {
+              selectedMistake = mk;
+              showingWrong = true;
+              if (player) player.compare({ id: mk.id, region: mk.region }, true);
+            }
+          }
+          render3dControls();
+        };
+      });
+
+      if (selectedMistake && showingWrong) {
+        hint.className = "form-hint wrong";
+        hint.textContent = tr.showingWrong(mistakeLabel(selectedMistake.label));
+      } else {
+        hint.className = "form-hint";
+        hint.textContent = tr.showingGood(selectedMistake ? mistakeLabel(selectedMistake.label) : "");
+      }
+    }
+
+    // =========================================================================
+    // UI RENDERING (BILINGUAL)
+    // =========================================================================
+    window.setLang = (nextLang) => {
+      lang = nextLang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      saveState();
+      applyStaticText();
+      populate3dSelect();
+      updateSexButtons();
+      render3dControls();
+      renderTabs();
+      renderDay();
+      renderWeeklyTable();
+      renderOverloadTable();
+      updateProgress();
+    };
+
+    function applyStaticText() {
+      const tr = t();
+      document.getElementById("langArBtn").className = lang === "ar" ? "active" : "";
+      document.getElementById("langEnBtn").className = lang === "en" ? "active" : "";
+      document.getElementById("hdrTitle").textContent = tr.hdrTitle;
+      document.getElementById("hdrSub").textContent = tr.hdrSub;
+      document.getElementById("metaBar").innerHTML = `
+        <span class="chip" id="chipWeight">${tr.chipWeight(state.eval.weight || "79")}</span>
+        <span class="chip">${tr.chipGoal}</span>
+        <span class="chip">${tr.chipDays}</span>
+        <span class="chip">${tr.chipRest}</span>
+      `;
+      document.getElementById("safetySum").textContent = tr.safetySum;
+      document.getElementById("safetyBody").innerHTML = tr.safetyBody;
+      document.getElementById("exportJsonBtn").textContent = tr.exportJson;
+      document.getElementById("importJsonBtn").textContent = tr.importJson;
+      document.getElementById("copyJsonBtn").textContent = tr.copyJson;
+      document.getElementById("printBtn").textContent = tr.printPdf;
+      document.getElementById("resetBtn").textContent = tr.reset;
+      document.getElementById("v3dTitle").textContent = tr.v3dTitle;
+      document.getElementById("v3dSub").textContent = tr.v3dSub;
+      document.getElementById("canvasHint").textContent = tr.canvasHint;
+      document.getElementById("lblSpeed").textContent = tr.speed;
+      document.getElementById("lblMuscles").textContent = tr.muscles;
+      document.getElementById("lblMistakes").textContent = tr.mistakes;
+      document.getElementById("playPauseBtn").textContent = (player && !player.playing) ? tr.play : tr.pause;
+      document.getElementById("lblEvalWeek").textContent = tr.evalWeek;
+      document.getElementById("lblEvalWeight").textContent = tr.evalWeight;
+      document.getElementById("lblEvalWaist").textContent = tr.evalWaist;
+      document.getElementById("lblEvalEffort").textContent = tr.evalEffort;
+      document.getElementById("lblEvalNotes").textContent = tr.evalNotes;
+      document.getElementById("evalNotes").placeholder = tr.evalNotesPh;
+      document.getElementById("tblWeekTitle").textContent = tr.tblWeekTitle;
+      document.getElementById("tblWeekSub").textContent = tr.tblWeekSub;
+      document.getElementById("tblOverTitle").textContent = tr.tblOverTitle;
+      document.getElementById("tblOverSub").textContent = tr.tblOverSub;
+      document.getElementById("jsonTitle").textContent = tr.jsonTitle;
+      document.getElementById("appFooter").innerHTML = tr.footer;
     }
 
     function renderTabs() {
@@ -611,7 +1222,7 @@
       tabs.innerHTML = "";
       PROGRAM.forEach(day => {
         const btn = document.createElement("button");
-        btn.textContent = day.label;
+        btn.textContent = lang === "ar" ? day.labelAr : day.labelEn;
         btn.className = day.id === activeDayId ? "active" : "";
         btn.onclick = () => {
           activeDayId = day.id;
@@ -624,36 +1235,31 @@
     }
 
     function renderDay() {
+      const tr = t();
       const day = PROGRAM.find(d => d.id === activeDayId);
       const container = document.getElementById("dayContainer");
 
-      let imgHtml = "";
-      if (day.image) {
-        imgHtml = `
-          <div class="coach-img-wrap">
-            <img src="${day.image}" alt="${day.title}" onerror="this.parentElement.remove()" />
-            <div class="coach-img-cap">${day.imageCap}</div>
-          </div>
-        `;
-      }
-
       let rowsHtml = "";
       if (!day.exercises.length) {
-        rowsHtml = `<p style="color:var(--charcoal);margin:8px 0;">يوم راحة واستشفاء كامل لدعم نمو الألياف العضلية والوصول إلى 80 كجم. اهتم بالنوم الجيد (7–9 ساعات) وشرب الماء وتناول بروتين كافٍ.</p>`;
+        rowsHtml = `<p style="color:var(--charcoal);margin:8px 0;">${tr.restMsg}</p>`;
       } else {
         rowsHtml = day.exercises.map(ex => {
           const log = state.logs[ex.id] || { done: false, weight: ex.ref || "", reps: "" };
           const next = calcNextWeight(ex, log.weight, log.reps);
+          const title = lang === "ar" ? ex.nameAr : ex.nameEn;
+          const alt = lang === "ar" ? ex.nameEn : ex.nameAr;
+          const mod = lang === "ar" ? ex.modAr : ex.modEn;
           return `
             <div class="ex-row ${log.done ? "done" : ""}" data-id="${ex.id}">
-              <input type="checkbox" class="ex-done" ${log.done ? "checked" : ""} aria-label="إتمام ${ex.name}" />
+              <input type="checkbox" class="ex-done" ${log.done ? "checked" : ""} aria-label="${title}" />
               <div>
-                <div class="ex-title">${ex.name}</div>
-                <div class="ex-sub">${ex.sets} ${ex.ref ? `| مرجع: ${ex.ref} كجم` : (ex.isBodyweight ? "| وزن الجسم" : "")}</div>
-                <div class="mod-box">تعديل مبسط: ${ex.mod}</div>
+                <div class="ex-title">${title}</div>
+                <div class="ex-sub">${alt} · ${ex.sets} ${ex.ref ? `| ${tr.refLbl} ${ex.ref} ${tr.kg}` : (ex.isBodyweight ? `| ${tr.bw}` : "")}</div>
+                <div class="mod-box">${tr.modLbl} ${mod}</div>
               </div>
-              <input type="number" step="0.5" class="ex-weight" placeholder="${ex.isBodyweight ? 'وزن الجسم' : (ex.isCardio ? 'المدة' : 'الوزن (كجم)')}" value="${log.weight}" ${ex.isBodyweight || ex.isCardio ? "disabled style='background:#EFECE6;'" : ""} />
-              <input type="text" class="ex-reps" placeholder="${ex.isCardio ? 'مثال: 25 د' : 'ج1/ج2/ج3'}" value="${log.reps}" />
+              <button class="btn-3d" type="button" data-view3d="${ex.id3d}">${tr.view3d}</button>
+              <input type="number" step="0.5" class="ex-weight" placeholder="${ex.isBodyweight ? tr.bw : (ex.isCardio ? '—' : tr.weightPh)}" value="${log.weight}" ${ex.isBodyweight || ex.isCardio ? "disabled style='background:#EFECE6;'" : ""} />
+              <input type="text" class="ex-reps" placeholder="${ex.isCardio ? tr.cardioPh : tr.repsPh}" value="${log.reps}" />
               <div class="ex-next-wrap" style="font-size:12px;">
                 <span class="badge-next ${next.ready ? "ready" : ""}">${next.text}</span>
               </div>
@@ -666,18 +1272,21 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>${day.title}</h2>
-              <div class="ex-sub">المدة الإجمالية: <strong>${day.totalTime}</strong></div>
+              <h2>${lang === "ar" ? day.titleAr : day.titleEn}</h2>
+              <div class="ex-sub">${tr.totalLbl} <strong>${lang === "ar" ? day.totalAr : day.totalEn}</strong></div>
             </div>
             <div class="phase-box">
-              <div><strong>الإحماء:</strong> ${day.warmup}</div>
-              <div><strong>الختام:</strong> ${day.finisher}</div>
+              <div><strong>${tr.warmupLbl}</strong> ${lang === "ar" ? day.warmupAr : day.warmupEn}</div>
+              <div><strong>${tr.finisherLbl}</strong> ${lang === "ar" ? day.finAr : day.finEn}</div>
             </div>
           </div>
-          ${imgHtml}
           ${rowsHtml}
         </div>
       `;
+
+      container.querySelectorAll("[data-view3d]").forEach(btn => {
+        btn.onclick = () => load3d(btn.dataset.view3d, true);
+      });
 
       container.querySelectorAll(".ex-row").forEach(row => {
         const id = row.dataset.id;
@@ -688,11 +1297,7 @@
         const badge = row.querySelector(".badge-next");
 
         const sync = () => {
-          state.logs[id] = {
-            done: cb.checked,
-            weight: wInp.value,
-            reps: rInp.value
-          };
+          state.logs[id] = { done: cb.checked, weight: wInp.value, reps: rInp.value };
           row.classList.toggle("done", cb.checked);
           const next = calcNextWeight(ex, wInp.value, rInp.value);
           badge.textContent = next.text;
@@ -707,40 +1312,43 @@
     }
 
     function renderWeeklyTable() {
-      const tbody = document.getElementById("weeklyTableBody");
-      tbody.innerHTML = PROGRAM.map(day => {
+      const tr = t();
+      document.getElementById("weeklyTableHead").innerHTML = `<tr>${tr.tblWeekHeads.map(h => `<th>${h}</th>`).join("")}</tr>`;
+      document.getElementById("weeklyTableBody").innerHTML = PROGRAM.map(day => {
         const isActive = day.id === activeDayId;
-        let statusHtml = `<span class="status-pill status-pending">راحة</span>`;
+        let st = `<span class="status-pill status-pending">${tr.statusRest}</span>`;
         if (day.exercises.length) {
           const doneCount = day.exercises.filter(e => state.logs[e.id]?.done).length;
-          if (doneCount === day.exercises.length) statusHtml = `<span class="status-pill status-done">✓ مكتمل (${doneCount}/${day.exercises.length})</span>`;
-          else if (doneCount > 0) statusHtml = `<span class="status-pill status-partial">جاري (${doneCount}/${day.exercises.length})</span>`;
-          else statusHtml = `<span class="status-pill status-pending">لم يبدأ</span>`;
+          if (doneCount === day.exercises.length) st = `<span class="status-pill status-done">${tr.statusDone(doneCount, day.exercises.length)}</span>`;
+          else if (doneCount > 0) st = `<span class="status-pill status-partial">${tr.statusPartial(doneCount, day.exercises.length)}</span>`;
+          else st = `<span class="status-pill status-pending">${tr.statusPending}</span>`;
         }
         return `
-          <tr class="${isActive ? "active-row" : ""} ${!day.exercises.length ? "rest-row" : ""}" style="cursor:pointer;" onclick="selectDayFromTable('${day.id}')">
-            <td><strong>${day.shortDay}</strong></td>
-            <td>${day.title}</td>
-            <td>${day.warmupShort}</td>
-            <td>${day.resistanceShort}</td>
-            <td>${day.finisherShort}</td>
-            <td style="white-space:nowrap;">${day.totalTime}</td>
-            <td>${statusHtml}</td>
+          <tr class="${isActive ? 'active-row' : ''}" style="cursor:pointer;" data-day="${day.id}">
+            <td><strong>${lang === "ar" ? day.shortAr : day.shortEn}</strong></td>
+            <td>${lang === "ar" ? day.titleAr : day.titleEn}</td>
+            <td>${lang === "ar" ? day.warmupShortAr : day.warmupShortEn}</td>
+            <td>${lang === "ar" ? day.resShortAr : day.resShortEn}</td>
+            <td>${lang === "ar" ? day.finShortAr : day.finShortEn}</td>
+            <td style="white-space:nowrap;">${lang === "ar" ? day.totalAr : day.totalEn}</td>
+            <td>${st}</td>
           </tr>
         `;
       }).join("");
-    }
-
-    function selectDayFromTable(dayId) {
-      activeDayId = dayId;
-      renderTabs();
-      renderDay();
-      renderWeeklyTable();
-      document.getElementById("dayContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelectorAll("#weeklyTableBody tr[data-day]").forEach(r => {
+        r.onclick = () => {
+          activeDayId = r.dataset.day;
+          renderTabs();
+          renderDay();
+          renderWeeklyTable();
+          document.getElementById("dayContainer").scrollIntoView({ behavior: "smooth" });
+        };
+      });
     }
 
     function renderOverloadTable() {
-      const tbody = document.getElementById("overloadTableBody");
+      const tr = t();
+      document.getElementById("overloadTableHead").innerHTML = `<tr>${tr.tblOverHeads.map(h => `<th>${h}</th>`).join("")}</tr>`;
       const rows = [];
       PROGRAM.forEach(day => {
         day.exercises.filter(e => !e.isCardio).forEach(ex => {
@@ -748,120 +1356,94 @@
           const next = calcNextWeight(ex, log.weight, log.reps);
           rows.push(`
             <tr>
-              <td><strong>${day.shortDay}</strong></td>
-              <td>${ex.name}</td>
+              <td><strong>${lang === "ar" ? day.shortAr : day.shortEn}</strong></td>
+              <td>${exName(ex)}</td>
               <td style="white-space:nowrap;">${ex.sets}</td>
-              <td style="white-space:nowrap;">${ex.isBodyweight ? "وزن الجسم" : (ex.ref ? ex.ref + " كجم" : "—")}</td>
-              <td style="white-space:nowrap;">${ex.isBodyweight ? "وزن الجسم" : (log.weight ? log.weight + " كجم" : "—")}</td>
+              <td style="white-space:nowrap;">${ex.isBodyweight ? tr.bw : (ex.ref ? `${ex.ref} ${tr.kg}` : "—")}</td>
+              <td style="white-space:nowrap;">${ex.isBodyweight ? tr.bw : (log.weight ? `${log.weight} ${tr.kg}` : "—")}</td>
               <td style="white-space:nowrap;">${log.reps || "—"}</td>
-              <td><span class="badge-next ${next.ready ? "ready" : ""}">${next.text}</span></td>
-              <td><span class="status-pill ${log.done ? "status-done" : "status-pending"}">${log.done ? "✓ تم" : "قادم"}</span></td>
+              <td><span class="badge-next ${next.ready ? 'ready' : ''}">${next.text}</span></td>
+              <td><span class="status-pill ${log.done ? 'status-done' : 'status-pending'}">${log.done ? tr.rowDone : tr.rowPending}</span></td>
             </tr>
           `);
         });
       });
-      tbody.innerHTML = rows.join("");
+      document.getElementById("overloadTableBody").innerHTML = rows.join("");
     }
 
     function updateProgress() {
-      const allEx = PROGRAM.flatMap(d => d.exercises);
-      if (!allEx.length) return;
-      const doneCount = allEx.filter(e => state.logs[e.id]?.done).length;
-      const pct = Math.round((doneCount / allEx.length) * 100);
+      if (!ALL_EX.length) return;
+      const doneCount = ALL_EX.filter(e => state.logs[e.id]?.done).length;
+      const pct = Math.round((doneCount / ALL_EX.length) * 100);
       document.getElementById("progressBar").style.width = `${pct}%`;
-      document.getElementById("progressText").textContent = `الإنجاز الأسبوعي: ${pct}% (${doneCount} / ${allEx.length} تمارين)`;
+      document.getElementById("progressText").textContent = t().progressText(pct, doneCount, ALL_EX.length);
     }
 
     function bindEval() {
-      const map = [
-        ["week", "evalWeek"],
-        ["weight", "evalWeight"],
-        ["waist", "evalWaist"],
-        ["effort", "evalEffort"],
-        ["notes", "evalNotes"]
-      ];
-      map.forEach(([key, id]) => {
+      [["week", "evalWeek"], ["weight", "evalWeight"], ["waist", "evalWaist"], ["effort", "evalEffort"], ["notes", "evalNotes"]].forEach(([k, id]) => {
         const el = document.getElementById(id);
-        el.value = state.eval[key] || "";
-        el.addEventListener("input", () => {
-          state.eval[key] = el.value;
-          saveState();
-        });
+        el.value = state.eval[k] || "";
+        el.addEventListener("input", () => { state.eval[k] = el.value; saveState(); });
       });
-      document.getElementById("chipWeight").textContent = `الوزن الحالي: ${state.eval.weight || "79"} كجم`;
     }
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const panel = document.getElementById("jsonPanel");
-      const out = document.getElementById("jsonOutput");
-      const payload = {
-        program: "Upper/Lower 4-Day + Running (79 -> 80 kg)",
+      document.getElementById("jsonOutput").textContent = JSON.stringify({
+        program: "Coach Aman 3D — Upper/Lower (79 -> 80 kg)",
         exportedAt: new Date().toISOString(),
         evaluation: state.eval,
         logs: state.logs
-      };
-      out.textContent = JSON.stringify(payload, null, 2);
+      }, null, 2);
       panel.style.display = "block";
       panel.scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("copyJsonBtn").addEventListener("click", () => {
-      const txt = document.getElementById("jsonOutput").textContent;
-      navigator.clipboard?.writeText(txt).then(() => {
-        const btn = document.getElementById("copyJsonBtn");
-        btn.textContent = "تم النسخ ✓";
-        setTimeout(() => (btn.textContent = "نسخ JSON"), 1500);
+      navigator.clipboard?.writeText(document.getElementById("jsonOutput").textContent).then(() => {
+        const b = document.getElementById("copyJsonBtn");
+        b.textContent = t().copied;
+        setTimeout(() => (b.textContent = t().copyJson), 1500);
       });
     });
 
-    document.getElementById("importJsonBtn").addEventListener("click", () => {
-      document.getElementById("importFileInput").click();
-    });
-
+    document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importFileInput").click());
     document.getElementById("importFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && parsed.logs) {
-            state = {
-              eval: { ...state.eval, ...(parsed.evaluation || parsed.eval || {}) },
-              logs: parsed.logs
-            };
-            saveState();
-            bindEval();
-            renderDay();
-            alert("تم استيراد البيانات بنجاح!");
-          } else {
-            alert("صيغة ملف JSON غير صالحة.");
-          }
-        } catch (_) {
-          alert("تعذّر قراءة ملف JSON.");
-        }
+          const parsed = JSON.parse(r.result);
+          if (parsed?.logs) {
+            state.eval = { ...state.eval, ...(parsed.evaluation || parsed.eval || {}) };
+            state.logs = parsed.logs;
+            saveState(); bindEval(); renderDay();
+            alert(t().importOk);
+          } else alert(t().importErr);
+        } catch (_) { alert(t().importErr); }
       };
-      reader.readAsText(file);
+      r.readAsText(file);
       e.target.value = "";
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem("fitness-2026-12-upper-lower-v1");
       state = loadState();
-      bindEval();
-      renderDay();
-      updateProgress();
-      renderWeeklyTable();
-      renderOverloadTable();
+      bindEval(); renderDay(); updateProgress(); renderWeeklyTable(); renderOverloadTable();
     });
 
-    renderTabs();
+    // Boot
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    applyStaticText();
     bindEval();
+    renderTabs();
     renderDay();
     updateProgress();
     renderWeeklyTable();
     renderOverloadTable();
+    init3D();
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});

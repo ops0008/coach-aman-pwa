@@ -1,16 +1,12 @@
-const CACHE_NAME = "coach-aman-pwa-v2";
+const CACHE_NAME = "coach-aman-pwa-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
+  "./player.bundle.js",
   "./manifest.json",
   "./icon.png",
   "./icon-192.png",
-  "./ul_warmup_1798107757187.jpg",
-  "./ul_upper_a_1798107756566.jpg",
-  "./ul_lower_a_1798107779284.jpg",
-  "./ul_recovery_cardio_1798107797711.jpg",
-  "./ul_upper_b_1798107799170.jpg",
-  "./ul_lower_b_1798107797224.jpg"
+  "./data/catalog.json"
 ];
 
 self.addEventListener("install", (event) => {
